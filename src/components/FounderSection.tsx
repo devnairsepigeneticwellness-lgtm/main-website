@@ -2,27 +2,11 @@
 
 import React from "react";
 import Image from "next/image";
-import { Award, Compass, GraduationCap, ShieldCheck, ArrowUpRight, Anchor, HeartHandshake } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, ArrowUpRight } from "lucide-react";
 import { FounderLinkedInLink } from "@/components/SocialIcons";
 
 export default function FounderSection({ onOpenBooking }: { onOpenBooking: () => void }) {
-  const credentials = [
-    { label: "RCI Registered Rehabilitation Counsellor", desc: "Statutory Rehabilitation Council of India Registration" },
-    { label: "Counselling Psychologist", desc: "Applied Psychology & Clinical Foundations" },
-    { label: "Clinical Hypnotherapist", desc: "Specialist Certification in Focused Relaxation & Trance" },
-    { label: "Mental Health Rehabilitation & Training Expert", desc: "Institutional, Academic & Professional Systems Mastery" },
-  ];
-
-  const modalities = [
-    "Cognitive Behaviour Therapy (CBT)",
-    "Rational Emotive Behaviour Therapy (REBT)",
-    "Dialectical Behaviour Therapy (DBT)",
-    "Acceptance and Commitment Therapy (ACT)",
-    "Interpersonal Therapy (IPT)",
-    "Emotionally Focused Therapy (EFT)",
-    "Clinical Hypnotherapy",
-    "Mindfulness-Based Cognitive Therapy (MBCT)",
-  ];
 
   return (
     <section id="founder" className="py-20 lg:py-28 bg-[#EAF0E7] border-t border-[#C8D6C6] relative overflow-hidden">
@@ -70,17 +54,8 @@ export default function FounderSection({ onOpenBooking }: { onOpenBooking: () =>
                       <ShieldCheck className="w-4 h-4 text-[#DFBD83]" />
                     </div>
                   </div>
-                  <span className="text-xs text-[#DFBD83] font-sans tracking-wider block font-semibold uppercase">
-                    RCI REGISTERED REHABILITATION COUNSELLOR
-                  </span>
-                  <span className="text-[11px] text-[#E8EDE4]/90 font-sans tracking-wide block font-medium uppercase">
-                    COUNSELLING PSYCHOLOGIST &bull; CLINICAL HYPNOTHERAPIST
-                  </span>
-                  <span className="text-[10px] text-[#DFBD83]/90 font-sans tracking-wide block mb-2 font-medium uppercase">
-                    MENTAL HEALTH REHABILITATION &amp; TRAINING EXPERT
-                  </span>
                   <p className="text-[11px] text-[#E8EDE4]/90 leading-relaxed font-light">
-                    Former mariner turned clinical practitioner, blending worldwide life resilience with psychological mastery.
+                    Former mariner turned clinical practitioner, blending global life resilience with psychological depth.
                   </p>
                 </div>
 
@@ -103,27 +78,11 @@ export default function FounderSection({ onOpenBooking }: { onOpenBooking: () =>
               Ajit Kumar Nair
             </h2>
 
-            <p className="text-xs sm:text-sm font-sans tracking-wide text-[#9E783E] font-semibold uppercase mb-1">
-              RCI REGISTERED REHABILITATION COUNSELLOR
-            </p>
-            <p className="text-xs sm:text-sm font-sans tracking-wide text-[#3F5448] font-medium uppercase mb-1">
-              COUNSELLING PSYCHOLOGIST &bull; CLINICAL HYPNOTHERAPIST
-            </p>
-            <p className="text-xs sm:text-sm font-sans tracking-wide text-[#7D6335] font-medium uppercase mb-6">
-              MENTAL HEALTH REHABILITATION &amp; TRAINING EXPERT
-            </p>
-
             {/* Narrative */}
             <div className="space-y-4 font-sans text-sm sm:text-base text-[#3F5448] leading-relaxed font-light">
               <p>
-                Ajit Kumar Nair brings extensive clinical experience across counselling psychology,
-                psychotherapy, mental health rehabilitation, professional training, and wellbeing programmes.
-                His formal education and advanced training span <strong className="text-[#173D34] font-medium">Clinical Psychology</strong>, <strong className="text-[#173D34] font-medium">Applied Psychology</strong>, <strong className="text-[#173D34] font-medium">Guidance and Counselling</strong>, <strong className="text-[#173D34] font-medium">Rehabilitation Psychology</strong>, and <strong className="text-[#173D34] font-medium">Clinical Hypnotherapy</strong>.
-              </p>
-              <p>
-                Ajit also brings a distinctive, grounded perspective from his earlier career as a mariner,
-                followed by his dedicated transition into psychology and mental health. This combination of vast global experience,
-                cross-cultural awareness, and clinical depth informs his practical, empathetic, and human-centred approach to wellbeing.
+                Founder of Nair&apos;s Epigenetic Wellness, bringing clinical depth across counselling psychology,
+                psychotherapy, mental health rehabilitation, clinical hypnotherapy, and professional training.
               </p>
             </div>
 
@@ -137,38 +96,8 @@ export default function FounderSection({ onOpenBooking }: { onOpenBooking: () =>
               </cite>
             </blockquote>
 
-            {/* Credentials Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#C8D6C6]">
-              {credentials.map((cred, i) => (
-                <div key={i} className="flex items-start gap-2.5">
-                  <GraduationCap className="w-4 h-4 text-[#7D6335] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="block text-xs font-semibold text-[#173D34]">{cred.label}</span>
-                    <span className="block text-[11px] text-[#4F6457] font-light">{cred.desc}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Modalities Chips — Sage Green chips replace white */}
-            <div className="mt-6 pt-4 border-t border-[#C8D6C6]">
-              <span className="text-xs uppercase tracking-wider font-semibold text-[#173D34] block mb-2">
-                Approaches &amp; Therapeutic Modalities:
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {modalities.map((mod, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 rounded-full bg-[#DEE7DB] text-[#1E3F35] text-xs border border-[#C5D4C2] font-medium shadow-2xs"
-                  >
-                    {mod}
-                  </span>
-                ))}
-              </div>
-            </div>
-
             {/* Action Button */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-4 flex flex-wrap items-center gap-4">
               <button
                 onClick={onOpenBooking}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-sm font-semibold tracking-wide shadow-sm transition-all cursor-pointer border border-[#1E3F35]"
@@ -176,6 +105,14 @@ export default function FounderSection({ onOpenBooking }: { onOpenBooking: () =>
                 <span>Book a Consultation with Ajit</span>
                 <ArrowUpRight className="w-4 h-4 text-[#DFBD83]" />
               </button>
+
+              <Link
+                href="/professionals"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#1E3F35]/30 bg-white/70 hover:bg-white text-[#1E3F35] text-sm font-medium tracking-wide transition-all"
+              >
+                <span>Full Biography &amp; Clinical Team</span>
+                <ArrowUpRight className="w-4 h-4 text-[#7D6335]" />
+              </Link>
 
               <FounderLinkedInLink
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#7D6335]/40 bg-[#DEE7DB]/70 hover:bg-white text-[#1E3F35] text-sm font-medium tracking-wide transition-all shadow-2xs group"

@@ -1,45 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Dna, HeartHandshake, Leaf, Shield, Sparkles } from "lucide-react";
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, Dna, Leaf, Shield, Sparkles } from "lucide-react";
 
 export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => void }) {
-  const [activeTab, setActiveTab] = useState<number>(0);
-
-  const pillars = [
-    {
-      num: "01",
-      title: "Understand the Person",
-      tagline: "The Whole Individual Context",
-      desc: "We look beyond symptoms or isolated labels to understand your life story, personal values, family dynamics, social environment, and unique emotional makeup.",
-      detail:
-        "Every individual lives within a complex web of relationships and experiences. By taking the time to listen deeply, we build a safe, respectful space free of judgment.",
-    },
-    {
-      num: "02",
-      title: "Understand the Patterns",
-      tagline: "Clarity Over Automatic Reactions",
-      desc: "Identifying habitual thinking traps, emotional triggers, unhelpful coping mechanisms, and relationship cycles that may be keeping you stuck.",
-      detail:
-        "Through evidence based modalities , we help you explore how recurring loops develop and how to observe them with objectivity",
-    },
-    {
-      num: "03",
-      title: "Develop Practical Skills",
-      tagline: "Translating Insights Into Daily Tools",
-      desc: "Moving beyond intellectual theory into experiential practices: nervous system regulation, cognitive reframing, assertive boundary-setting, and distress tolerance.",
-      detail:
-        "Therapy is most effective when it provides dependable tools you can turn to during high-stress moments at work, in relationships, or within personal solitude.",
-    },
-    {
-      num: "04",
-      title: "Create Meaningful Change",
-      tagline: "Sustainable Transformation",
-      desc: "Cultivating resilience, emotional independence, healthier relationship dynamics, and renewed alignment with what truly matters to you in life.",
-      detail:
-        "True wellbeing is not merely the absence of distress, but living with agency, calm discernment, vitality, and deep internal peace.",
-    },
-  ];
 
   return (
     <section id="about" className="py-20 lg:py-28 bg-[#F4F7F2] relative overflow-hidden">
@@ -59,8 +24,8 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#173D34] leading-[1.18] tracking-tight">
-            Understanding you. Supporting change.{" "}
-            <span className="italic text-[#2F5A48] block mt-1">Enabling lifelong wellbeing.</span>
+            The Science &amp; Philosophy of{" "}
+            <span className="italic text-[#2F5A48] block mt-1">Epigenetic Wellbeing.</span>
           </h2>
 
           <p className="mt-6 font-sans text-base sm:text-lg text-[#3F5448] leading-relaxed font-light">
@@ -72,7 +37,7 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
         </div>
 
         {/* The Epigenetic Wellness Insight Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left: What is Epigenetic Wellness? */}
           <div className="lg:col-span-7 bg-[#E5ECE2] border border-[#C5D4C2] rounded-3xl p-8 sm:p-10 lg:p-12 relative shadow-xs">
@@ -167,97 +132,23 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
 
         </div>
 
-        {/* 4 Pillars Interactive Tabs & Cards */}
-        <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#7D6335]">
-                Our 4 Pillars
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#173D34] mt-1">
-                The Four Pillars of Meaningful Transformation
-              </h3>
-            </div>
-            <button
-              onClick={onOpenBooking}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E3F35] hover:text-[#9E783E] group transition-colors cursor-pointer"
-            >
-              <span>Schedule your initial discovery session</span>
-              <ArrowUpRight className="w-4 h-4 text-[#9E783E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
-          </div>
+        {/* Link to Full About Page & Discovery Booking */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 pt-8 border-t border-[#C5D4C2]">
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#173D34] hover:text-[#9E783E] group transition-colors"
+          >
+            <span>Read Our Full Story, Epigenetics Guide &amp; Philosophy</span>
+            <ArrowUpRight className="w-4 h-4 text-[#9E783E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </Link>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map((pillar, i) => {
-              const isSelected = activeTab === i;
-              return (
-                <div
-                  key={pillar.num}
-                  onClick={() => setActiveTab(i)}
-                  className={`cursor-pointer rounded-2xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between border ${
-                    isSelected
-                      ? "bg-[#1E3F35] text-[#F7F5EF] border-[#DFBD83] shadow-md scale-[1.02]"
-                      : "bg-[#E6EEE3] text-[#24352D] border-[#C8D6C6] hover:border-[#9E783E] hover:bg-[#EBF2E8] hover:shadow-xs"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span
-                        className={`font-serif text-3xl font-light ${
-                          isSelected ? "text-[#DFBD83]" : "text-[#9E783E]"
-                        }`}
-                      >
-                        {pillar.num}
-                      </span>
-                      <span
-                        className={`text-[10px] font-sans tracking-widest uppercase px-2 py-0.5 rounded-full ${
-                          isSelected
-                            ? "bg-[#132A23] text-[#DFBD83]"
-                            : "bg-[#D6E2D2] text-[#1E3F35]"
-                        }`}
-                      >
-                        Pillar
-                      </span>
-                    </div>
-
-                    <h4
-                      className={`font-serif text-xl font-medium mb-1 ${
-                        isSelected ? "text-white" : "text-[#173D34]"
-                      }`}
-                    >
-                      {pillar.title}
-                    </h4>
-
-                    <span
-                      className={`block text-xs font-sans tracking-wide mb-3 ${
-                        isSelected ? "text-[#DFBD83]" : "text-[#7D6335]"
-                      }`}
-                    >
-                      {pillar.tagline}
-                    </span>
-
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed font-light ${
-                        isSelected ? "text-[#E8EDE4]/90" : "text-[#495E52]"
-                      }`}
-                    >
-                      {pillar.desc}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`mt-6 pt-4 border-t text-xs font-medium leading-normal ${
-                      isSelected
-                        ? "border-[#2A5245] text-[#DFBD83]"
-                        : "border-[#C8D6C6] text-[#9E783E]"
-                    }`}
-                  >
-                    {pillar.detail}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <button
+            onClick={onOpenBooking}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-xs sm:text-sm font-semibold tracking-wide transition-colors cursor-pointer"
+          >
+            <span>Schedule Your Initial Discovery Session</span>
+            <ArrowUpRight className="w-4 h-4 text-[#DFBD83]" />
+          </button>
         </div>
 
       </div>

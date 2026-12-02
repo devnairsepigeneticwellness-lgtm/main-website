@@ -7,14 +7,10 @@ import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
 import ProgrammesHero from "@/components/programmes/ProgrammesHero";
 import LearningExperience from "@/components/programmes/LearningExperience";
-import ProgrammesOverview from "@/components/programmes/ProgrammesOverview";
 import DetailedInternships from "@/components/programmes/DetailedInternships";
 import DetailedMentorship from "@/components/programmes/DetailedMentorship";
 import DetailedCorporate from "@/components/programmes/DetailedCorporate";
 import DetailedEducational from "@/components/programmes/DetailedEducational";
-import WhoCanBenefit from "@/components/programmes/WhoCanBenefit";
-import LearningApproachTimeline from "@/components/programmes/LearningApproachTimeline";
-import UpcomingProgrammes from "@/components/programmes/UpcomingProgrammes";
 import ProgrammesFaq from "@/components/programmes/ProgrammesFaq";
 import ProgrammesFinalCta from "@/components/programmes/ProgrammesFinalCta";
 
@@ -34,7 +30,7 @@ export default function ProgrammesPageClient() {
   };
 
   const handleExploreProgrammes = () => {
-    const el = document.getElementById("programmes-overview");
+    const el = document.getElementById("internships");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
@@ -59,34 +55,22 @@ export default function ProgrammesPageClient() {
         {/* Section 3 — Introduction to Learning at N.E.W. (4 Highlights) */}
         <LearningExperience />
 
-        {/* Section 4 — Programme Overview (4 Overview Cards with anchor links) */}
-        <ProgrammesOverview />
-
-        {/* Section 5 — Internship Programmes (Split-Screen & Approved Placeholders) */}
+        {/* Section 4 — Internship Programmes (Split-Screen & Approved Placeholders) */}
         <DetailedInternships onOpenBooking={handleOpenBooking} />
 
-        {/* Section 6 — Mentorship Programmes (4 Focus Cards + Editorial Quote) */}
+        {/* Section 5 — Mentorship Programmes (4 Focus Cards + Editorial Quote) */}
         <DetailedMentorship onOpenBooking={handleOpenBooking} />
 
-        {/* Section 7 — Corporate Workshops (Dark Forest Section + 4 Topics) */}
+        {/* Section 6 — Corporate Workshops (Dark Forest Section + 4 Topics) */}
         <DetailedCorporate onOpenBooking={handleOpenBooking} />
 
-        {/* Section 8 — Educational Training (4 Target Groups) */}
+        {/* Section 7 — Educational Training (4 Target Groups) */}
         <DetailedEducational onOpenBooking={handleOpenBooking} />
 
-        {/* Section 9 — Who Can Benefit (5 Categories Grid) */}
-        <WhoCanBenefit onOpenBooking={handleOpenBooking} />
-
-        {/* Section 10 — Learning Approach Timeline (4-Step Connected Process) */}
-        <LearningApproachTimeline />
-
-        {/* Section 11 — Upcoming Programmes & Workshops */}
-        <UpcomingProgrammes onOpenBooking={handleOpenBooking} />
-
-        {/* Section 12 — Frequently Asked Questions (Accordion) */}
+        {/* Section 8 — Frequently Asked Questions (Accordion) */}
         <ProgrammesFaq onOpenBooking={() => handleOpenBooking("Programmes FAQ Inquiry")} />
 
-        {/* Section 13 — Final Call to Action */}
+        {/* Section 9 — Final Call to Action */}
         <ProgrammesFinalCta onOpenBooking={handleOpenBooking} />
       </main>
 

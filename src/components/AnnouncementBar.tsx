@@ -4,7 +4,6 @@ import React from "react";
 import { Mail, ArrowUpRight } from "lucide-react";
 import {
   CONTACT_INFO,
-  HEADER_SOCIAL_LINKS,
 } from "@/components/SocialIcons";
 
 export default function AnnouncementBar({
@@ -27,27 +26,8 @@ export default function AnnouncementBar({
           </span>
         </p>
 
-        {/* Quick Social & Email Links */}
+        {/* Quick Email & Enquire Links */}
         <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-xs tracking-wider uppercase text-[#E8EDE4]/80">
-          <div className="flex items-center gap-2" aria-label="Social Media Links">
-            {HEADER_SOCIAL_LINKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.name}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.name}
-                  title={item.name}
-                  className="p-1 rounded-full text-[#E8EDE4]/85 hover:text-[#DFBD83] hover:bg-white/10 transition-colors"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </a>
-              );
-            })}
-          </div>
-          <span className="text-[#173D34]">|</span>
           <a
             href={`mailto:${CONTACT_INFO.email}`}
             className="inline-flex items-center gap-1.5 hover:text-[#B58B50] transition-colors"

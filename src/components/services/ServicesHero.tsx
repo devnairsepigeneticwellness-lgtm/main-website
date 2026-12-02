@@ -42,7 +42,7 @@ export default function ServicesHero({
             <div className="inline-flex items-center gap-3">
               <span className="w-8 h-[1px] bg-[#DFBD83]" />
               <span className="text-xs sm:text-sm font-semibold tracking-[0.24em] text-[#DFBD83] uppercase font-sans">
-                SERVICES WE OFFER
+                {servicesCopy.hero.eyebrow}
               </span>
             </div>
 
@@ -54,13 +54,11 @@ export default function ServicesHero({
               </span>
             </h1>
 
-            {/* Supporting Description as given by user */}
+            {/* Supporting Description */}
             <div className="space-y-3 font-sans text-base sm:text-lg text-[#E8EDE4]/90 font-light leading-relaxed max-w-2xl">
-              <p>
-                Every person comes with a different experience, different challenges, and different needs. At Nair’s Epigenetic Wellness, we offer a range of psychological, emotional, behavioural, and wellbeing services so that support can be tailored to the individual.
-              </p>
+              <p>{servicesCopy.hero.p1}</p>
               <p className="text-sm sm:text-base text-[#DFBD83]/90 font-normal">
-                Our aim is not simply to help you manage a problem for the moment. We work towards helping you understand yourself, develop useful skills, strengthen your emotional wellbeing, and create healthier ways of responding to life.
+                {servicesCopy.hero.p2}
               </p>
             </div>
 

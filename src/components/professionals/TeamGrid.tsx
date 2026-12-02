@@ -78,7 +78,7 @@ export default function TeamGrid({
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
                 {/* Left Column (4 cols): Portrait / Branded Monogram Frame */}
-                <div className="lg:col-span-4 bg-gradient-to-b from-[#183E35] via-[#12332B] to-[#0D251F] text-[#F7F5EF] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div className="lg:col-span-4 bg-gradient-to-b from-[#183E35] via-[#12332B] to-[#0D251F] text-[#F7F5EF] p-7 sm:p-8 flex flex-col justify-center relative overflow-hidden">
                   {/* Subtle Geometric Watermark */}
                   <div className="absolute inset-0 opacity-10 pointer-events-none">
                     <svg
@@ -110,17 +110,8 @@ export default function TeamGrid({
                     </svg>
                   </div>
 
-                  {/* Top Badge */}
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    {member.badge && (
-                      <span className="text-[10px] uppercase tracking-[0.18em] font-semibold px-3 py-1 rounded-full bg-[#102E27]/90 text-[#DFBD83] border border-[#B58B50]/40 backdrop-blur-md">
-                        {member.badge}
-                      </span>
-                    )}
-                  </div>
-
                   {/* Center Portrait or Branded Seal */}
-                  <div className="relative z-10 my-8 flex flex-col items-center justify-center text-center">
+                  <div className="relative z-10 my-6 flex flex-col items-center justify-center text-center">
                     {member.image ? (
                       <div className="relative w-48 h-56 sm:w-52 sm:h-64 rounded-t-[110px] rounded-b-2xl overflow-hidden border-2 border-[#DFBD83]/60 shadow-2xl bg-[#102E27]">
                         <Image
@@ -149,16 +140,6 @@ export default function TeamGrid({
                       </>
                     )}
                   </div>
-
-                  {/* Bottom Signature Card */}
-                  <div className="relative z-10 bg-[#102E27]/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-[#B58B50]/35 text-left shadow-lg">
-                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-white leading-snug">
-                      {member.name}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-[#DFBD83] font-sans tracking-wide font-medium mt-1 leading-relaxed">
-                      {member.designation}
-                    </p>
-                  </div>
                 </div>
 
                 {/* Right Column (8 cols): Complete Full Profile Inline */}
@@ -182,6 +163,7 @@ export default function TeamGrid({
 
                     {/* Complete Biography */}
                     <div className="space-y-3 font-sans text-sm sm:text-[15px] text-[#465A4F] leading-relaxed font-light">
+                      <p>{member.shortBio}</p>
                       {member.fullBio.map((paragraph, idx) => (
                         <p key={idx}>{paragraph}</p>
                       ))}

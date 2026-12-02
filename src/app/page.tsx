@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import PhilosophyStrip from "@/components/PhilosophyStrip";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ApproachRoadmap from "@/components/ApproachRoadmap";
@@ -51,10 +50,7 @@ export default function HomePage() {
           onExploreServices={handleExploreServices}
         />
 
-        {/* Section 3 — Wellness Philosophy Highlights */}
-        <PhilosophyStrip />
-
-        {/* Section 4 — About Epigenetic Wellness & Pillars */}
+        {/* Section 3 — About Epigenetic Wellness */}
         <AboutSection onOpenBooking={() => handleOpenBooking("Counselling")} />
 
         {/* Section 5 — Core Services Showcase */}

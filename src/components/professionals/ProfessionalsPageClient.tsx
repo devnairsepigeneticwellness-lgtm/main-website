@@ -9,7 +9,6 @@ import ProfessionalsHero from "@/components/professionals/ProfessionalsHero";
 import FeaturedFounder from "@/components/professionals/FeaturedFounder";
 import TeamGrid from "@/components/professionals/TeamGrid";
 import ConnectionSteps from "@/components/professionals/ConnectionSteps";
-import ProfessionalEnquiryCTA from "@/components/professionals/ProfessionalEnquiryCTA";
 import ProfessionalFAQ from "@/components/professionals/ProfessionalFAQ";
 import ProfessionalFinalCTA from "@/components/professionals/ProfessionalFinalCTA";
 import { PROFESSIONALS } from "@/data/professionalsData";
@@ -70,13 +69,10 @@ export default function ProfessionalsPageClient() {
           onOpenBooking={handleOpenBooking}
         />
 
-        {/* Section 6 — Professional Enquiry CTA */}
-        <ProfessionalEnquiryCTA onOpenBooking={handleOpenBooking} />
-
-        {/* Section 8 — Frequently Asked Questions */}
+        {/* Section 6 — Frequently Asked Questions */}
         <ProfessionalFAQ onOpenBooking={handleOpenBooking} />
 
-        {/* Section 9 — Final CTA */}
+        {/* Section 7 — Final CTA */}
         <ProfessionalFinalCTA onOpenBooking={handleOpenBooking} />
       </main>
   

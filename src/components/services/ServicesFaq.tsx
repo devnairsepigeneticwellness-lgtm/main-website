@@ -17,20 +17,12 @@ export default function ServicesFaq({ onOpenBooking }: ServicesFaqProps) {
       a: "You can contact N.E.W. to discuss your concerns and understand the available options. The suitability of a service can be considered during the initial discussion.",
     },
     {
-      q: "Are online sessions available?",
-      a: "Online support may be available for certain services, depending on suitability and scheduling. Please contact the team for details.",
-    },
-    {
       q: "Can I enquire before booking a consultation?",
       a: "Yes. You can contact the team to ask about available services and possible next steps.",
     },
     {
       q: "Are services suitable for everyone?",
       a: "Individual needs and circumstances differ. The appropriate form of support should be considered with a qualified professional.",
-    },
-    {
-      q: "How can I book a consultation?",
-      a: "Use the Book a Consultation or Contact Us button to get in touch with N.E.W.",
     },
   ];
 

@@ -7,13 +7,11 @@ import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
 import ServicesHero from "@/components/services/ServicesHero";
 import ServicesStudio from "@/components/services/ServicesStudio";
-import PillarDetailModal, { PillarId } from "@/components/services/PillarDetailModal";
 import ServicesFaq from "@/components/services/ServicesFaq";
 
 export default function ServicesPageClient() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>("Counselling");
-  const [activePillarModal, setActivePillarModal] = useState<PillarId | null>(null);
 
   const handleOpenBooking = (serviceName?: string) => {
     if (serviceName) {
@@ -52,10 +50,7 @@ export default function ServicesPageClient() {
         />
 
         {/* Section 2 — The Interactive 7-Pathways Studio (Clean, Zero Horizontal Scrollbars, Verbatim Copy) */}
-        <ServicesStudio
-          onOpenBooking={handleOpenBooking}
-          onOpenModal={(pillarId) => setActivePillarModal(pillarId)}
-        />
+        <ServicesStudio onOpenBooking={handleOpenBooking} />
 
         {/* Section 3 — Frequently Asked Questions */}
         <ServicesFaq onOpenBooking={() => handleOpenBooking("FAQ Inquiry")} />
@@ -63,13 +58,6 @@ export default function ServicesPageClient() {
 
       {/* Footer */}
       <Footer onOpenBooking={() => handleOpenBooking("Footer Booking")} />
-
-      {/* Comprehensive 7-Pillar Detail Modal (Houses 100% of exact clinical content & modalities) */}
-      <PillarDetailModal
-        pillar={activePillarModal}
-        onClose={() => setActivePillarModal(null)}
-        onBook={handleOpenBooking}
-      />
 
       {/* Interactive Consultation Booking Modal */}
       <ConsultationModal

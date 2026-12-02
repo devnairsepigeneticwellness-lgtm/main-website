@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MapPin, Sparkles, User, Users, Brain, Heart, Compass, Shield, Building2, GraduationCap, ClipboardList } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Sparkles, Users, Brain, Heart, Compass, Shield, ClipboardList } from "lucide-react";
 
 interface ServicesSectionProps {
   onOpenBooking: (serviceName?: string) => void;
@@ -16,7 +16,6 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
     { id: "therapy", label: "Therapy & Counselling" },
     { id: "clinical", label: "Clinical & Rehabilitation" },
     { id: "mindfulness", label: "Mindfulness & Renewal" },
-    { id: "institutional", label: "Corporate & Educational" },
   ];
 
   const services = [
@@ -105,36 +104,8 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       icon: Users,
     },
     {
-      id: "corporate-training",
-      number: "07",
-      category: "institutional",
-      title: "Corporate Training & Leadership Wellbeing",
-      subtitle: "Evidence-Based Workplace Resilience & High-Trust Culture",
-      description:
-        "Custom institutional programmes, executive stress mastery, non-violent communication frameworks, and proactive burnout prevention designed for leadership teams and enterprises.",
-      modalities: ["Executive Resilience", "Workplace Stress Mastery", "Team Emotional Agility"],
-      duration: "Half-Day / Multi-Week Tracks",
-      format: "On-Site & Virtual Masterclasses",
-      bestFor: "Corporate teams, leadership burnout, high-stress workplaces, team cohesion",
-      icon: Building2,
-    },
-    {
-      id: "educational-empowerment",
-      number: "08",
-      category: "institutional",
-      title: "Educational Ecosystem Empowerment",
-      subtitle: "Educator-Student Flourishing & Campus Mental Wellbeing",
-      description:
-        "Comprehensive student emotional regulation curricula, crisis management protocols, sensitization modules, and proactive campus mental wellness frameworks.",
-      modalities: ["Sensitization Modules", "Student Coping Tools", "Institutional Frameworks"],
-      duration: "Campus Immersion & Cohorts",
-      format: "Institutional On-Campus & Hybrid",
-      bestFor: "Schools, universities, adolescent guidance, educator burnout",
-      icon: GraduationCap,
-    },
-    {
       id: "support-plans",
-      number: "09",
+      number: "07",
       category: "therapy",
       title: "Treatment & Structured Support Plans",
       subtitle: "Collaborative Care Roadmaps with Measurable Milestones",
@@ -172,8 +143,8 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#173D34] leading-[1.18] tracking-tight">
-              Support that meets you{" "}
-              <span className="italic text-[#2F5A48]">where you are.</span>
+              Integrative{" "}
+              <span className="italic text-[#2F5A48]">Care Pathways.</span>
             </h2>
 
             <p className="mt-4 font-sans text-sm sm:text-base text-[#3F5448] leading-relaxed font-light">

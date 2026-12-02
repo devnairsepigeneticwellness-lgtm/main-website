@@ -9,10 +9,8 @@ import ContactHero from "@/components/contact/ContactHero";
 import ContactInfoCards from "@/components/contact/ContactInfoCards";
 import EnquiryFormSection, { EnquiryType } from "@/components/contact/EnquiryFormSection";
 import QuickEnquiryOptions from "@/components/contact/QuickEnquiryOptions";
-import ConsultationEnquiryCallout from "@/components/contact/ConsultationEnquiryCallout";
 import LocationDirections from "@/components/contact/LocationDirections";
 import ContactFaq from "@/components/contact/ContactFaq";
-import ContactFinalCta from "@/components/contact/ContactFinalCta";
 
 export default function ContactPageClient() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -75,17 +73,11 @@ export default function ContactPageClient() {
         {/* Section 5 — Quick Enquiry Options */}
         <QuickEnquiryOptions onSelectOption={handleSelectEnquiryType} />
 
-        {/* Section 6 — Consultation Enquiry Callout */}
-        <ConsultationEnquiryCallout onRequestConsultation={handleSelectEnquiryType} />
-
-        {/* Section 7 — Location & Directions */}
+        {/* Section 6 — Location & Directions */}
         <LocationDirections />
 
-        {/* Section 8 — Frequently Asked Questions */}
+        {/* Section 7 — Frequently Asked Questions */}
         <ContactFaq />
-
-        {/* Section 9 — Final Call to Action */}
-        <ContactFinalCta onScrollToForm={handleScrollToForm} />
       </main>
 
       {/* Section 10 — Footer */}

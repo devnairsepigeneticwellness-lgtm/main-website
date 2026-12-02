@@ -151,6 +151,7 @@ export default function ProfessionalProfileModal({
               <span className="text-xs uppercase tracking-wider font-semibold text-[#173D34] block">
                 Professional Background &amp; Profile:
               </span>
+              <p>{professional.shortBio}</p>
               {professional.fullBio.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}

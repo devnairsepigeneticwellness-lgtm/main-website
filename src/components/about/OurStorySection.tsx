@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Brain, Heart, Users, Sparkles, ShieldCheck, Compass, Globe } from "lucide-react";
+import Link from "next/link";
+import { Brain, Heart, Users, ShieldCheck, Compass, Sparkles, ArrowUpRight } from "lucide-react";
 import { aboutCopy } from "@/data/aboutData";
 
 export default function OurStorySection() {
@@ -45,7 +46,7 @@ export default function OurStorySection() {
                   </div>
                   
                   <blockquote className="font-serif italic text-xl sm:text-2xl text-[#F7F5EF] font-light leading-snug">
-                    &ldquo;Our aim is to understand the whole person rather than focus only on a single concern.&rdquo;
+                    &ldquo;Self-awareness, emotional regulation, and practical life skills create meaningful change.&rdquo;
                   </blockquote>
                   
                   <div className="w-12 h-[1px] bg-[#B58B50] mx-auto my-4" />
@@ -108,6 +109,16 @@ export default function OurStorySection() {
                   </div>
                 );
               })}
+            </div>
+
+            <div className="mt-6 pt-5 border-t border-[#C8D6C6] flex justify-end">
+              <Link
+                href="/professionals"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#173D34] hover:text-[#7D6335] transition-colors"
+              >
+                <span>Meet Founder Ajit Kumar Nair &amp; Our Clinical Team</span>
+                <ArrowUpRight className="w-4 h-4 text-[#9E783E]" />
+              </Link>
             </div>
 
           </div>

@@ -6,11 +6,8 @@ import {
   Send,
   CheckCircle2,
   AlertCircle,
-  ShieldCheck,
   ShieldAlert,
   Loader2,
-  Phone,
-  Mail,
   Lock,
   RefreshCw,
   Sparkles,
@@ -299,37 +296,6 @@ export default function EnquiryFormSection({
               <p className="text-xs sm:text-sm text-[#59675F] mt-2 font-light leading-relaxed">
                 You can switch between wellness services, professional programmes, workshops, or general enquiries using the dropdown inside the form or category cards below.
               </p>
-            </div>
-
-            {/* Helpful Contact Channels */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-[#173D34] text-[#F7F5EF] space-y-4 shadow-md">
-              <div className="flex items-center gap-2 text-[#DFBD83] text-xs uppercase tracking-wider font-semibold">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Direct Practitioner Access</span>
-              </div>
-              <h3 className="font-serif text-xl sm:text-2xl text-white font-medium leading-snug">
-                Prefer speaking directly with our administrative team?
-              </h3>
-              <p className="text-xs sm:text-sm text-[#E8EDE4]/80 font-light leading-relaxed">
-                If you have immediate scheduling questions, you can reach us by phone or WhatsApp during active consultation hours.
-              </p>
-              
-              <div className="pt-2 space-y-2.5 text-xs sm:text-sm text-[#E8EDE4]">
-                <a
-                  href={CONTACT_INFO.phoneHref}
-                  className="flex items-center gap-3 p-3 rounded-2xl bg-[#102E27]/80 hover:bg-[#102E27] border border-[#B58B50]/30 transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-[#DFBD83] shrink-0" />
-                  <span className="font-medium">{CONTACT_INFO.phoneDisplay}</span>
-                </a>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="flex items-center gap-3 p-3 rounded-2xl bg-[#102E27]/80 hover:bg-[#102E27] border border-[#B58B50]/30 transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-[#DFBD83] shrink-0" />
-                  <span className="font-medium break-all">{CONTACT_INFO.email}</span>
-                </a>
-              </div>
             </div>
 
             {/* Privacy & Health Notice (Mandatory Requirement) */}

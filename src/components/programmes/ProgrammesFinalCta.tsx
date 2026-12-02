@@ -56,7 +56,7 @@ export default function ProgrammesFinalCta({ onOpenBooking }: ProgrammesFinalCta
           </button>
 
           <Link
-            href="/#contact"
+            href="/contact"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-[#F7F5EF] text-sm sm:text-base font-medium border border-[#B58B50]/30 hover:border-[#DFBD83] transition-all duration-300"
           >
             <span>Contact Our Team</span>

@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -161,31 +160,17 @@ export default function ProfessionalsHero({
                   </span>
                 </div>
 
-                {/* Arched Portrait Frame Featuring Founder Ajit Kumar Nair */}
-                <div className="relative z-10 my-6 flex justify-center">
-                  <div className="relative w-44 h-52 sm:w-48 sm:h-56 rounded-t-[100px] rounded-b-2xl overflow-hidden border-2 border-[#DFBD83]/60 shadow-xl bg-[#102E27] group">
-                    <Image
-                      src="/founder.jpeg"
-                      alt="Ajit Kumar Nair — Founder of Nair's Epigenetic Wellness"
-                      fill
-                      priority
-                      unoptimized
-                      sizes="200px"
-                      className="object-cover object-top filter contrast-[1.03] transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102E27] via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-2.5 inset-x-2 text-center">
-                      <span className="text-[11px] font-serif font-medium text-white block">
-                        Ajit Kumar Nair
-                      </span>
-                      <span className="text-[9px] text-[#DFBD83] uppercase tracking-wider block">
-                        Founder &amp; Psychologist
-                      </span>
-                    </div>
+                {/* Collective Emblem & Discipline Summary (avoids duplicating portraits below) */}
+                <div className="relative z-10 my-8 flex flex-col items-center justify-center text-center py-6">
+                  <div className="w-28 h-28 rounded-full border border-[#DFBD83]/40 bg-[#173D34]/90 backdrop-blur-sm flex items-center justify-center shadow-inner mb-5">
+                    <Users className="w-12 h-12 text-[#DFBD83]" strokeWidth={1.3} />
                   </div>
+                  <p className="font-serif italic text-lg sm:text-xl text-[#F7F5EF] font-light leading-snug max-w-xs">
+                    &ldquo;Different perspectives, shared ethical commitment, and person-centred care.&rdquo;
+                  </p>
                 </div>
 
-                {/* Abstract Branded Team Crests Row (Honoring Team Members without Inventing Faces) */}
+                {/* Multidisciplinary Focus Summary */}
                 <div className="relative z-10 bg-[#102E27]/90 backdrop-blur-md rounded-2xl p-4 border border-[#B58B50]/30 shadow-lg space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] text-[#DFBD83]">
                     <span className="uppercase tracking-[0.18em] font-semibold text-[10px]">
@@ -193,77 +178,9 @@ export default function ProfessionalsHero({
                     </span>
                     <span className="font-serif italic text-white/90">Person-Centred</span>
                   </div>
-
-                  <div className="grid grid-cols-3 gap-2 pt-1">
-                    {/* Dr. Deepa Jain */}
-                    <a
-                      href="#dr-deepa-jain"
-                      className="p-2 rounded-xl bg-[#173D34]/80 hover:bg-[#1E4D42] border border-[#DFBD83]/20 hover:border-[#DFBD83]/50 text-center transition-colors"
-                    >
-                      <div className="relative w-8 h-8 mx-auto rounded-full overflow-hidden border border-[#DFBD83]/50 mb-1.5 bg-[#102E27]">
-                        <Image
-                          src="/drDeepaJain.jpeg"
-                          alt="Dr. Deepa Jain"
-                          fill
-                          unoptimized
-                          sizes="32px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <span className="text-[10px] text-white font-medium block truncate">
-                        Dr. Deepa Jain
-                      </span>
-                      <span className="text-[8px] text-[#DFBD83]/80 uppercase tracking-tight block">
-                        PhD &bull; Hypnotherapy
-                      </span>
-                    </a>
-
-                    {/* Zainab Aarsiwala */}
-                    <a
-                      href="#zainab-aarsiwala"
-                      className="p-2 rounded-xl bg-[#173D34]/80 hover:bg-[#1E4D42] border border-[#DFBD83]/20 hover:border-[#DFBD83]/50 text-center transition-colors"
-                    >
-                      <div className="relative w-8 h-8 mx-auto rounded-full overflow-hidden border border-[#DFBD83]/50 mb-1.5 bg-[#102E27]">
-                        <Image
-                          src="/zainabAarsiwala.jpeg"
-                          alt="Zainab Aarsiwala"
-                          fill
-                          unoptimized
-                          sizes="32px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <span className="text-[10px] text-white font-medium block truncate">
-                        Zainab Aarsiwala
-                      </span>
-                      <span className="text-[8px] text-[#DFBD83]/80 uppercase tracking-tight block">
-                        Couple &bull; Marriage
-                      </span>
-                    </a>
-
-                    {/* Bhavya Singh */}
-                    <a
-                      href="#bhavya-singh"
-                      className="p-2 rounded-xl bg-[#173D34]/80 hover:bg-[#1E4D42] border border-[#DFBD83]/20 hover:border-[#DFBD83]/50 text-center transition-colors"
-                    >
-                      <div className="relative w-8 h-8 mx-auto rounded-full overflow-hidden border border-[#DFBD83]/50 mb-1.5 bg-[#102E27]">
-                        <Image
-                          src="/bhavyaSingh.jpeg"
-                          alt="Bhavya Singh"
-                          fill
-                          unoptimized
-                          sizes="32px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <span className="text-[10px] text-white font-medium block truncate">
-                        Bhavya Singh
-                      </span>
-                      <span className="text-[8px] text-[#DFBD83]/80 uppercase tracking-tight block">
-                        Child &bull; Adolescent
-                      </span>
-                    </a>
-                  </div>
+                  <p className="text-[11px] text-[#E8EDE4]/80 font-light leading-relaxed">
+                    Counselling Psychology &bull; RCI Rehabilitation &bull; Clinical Hypnotherapy &bull; Couple, Family &amp; Adolescent Care
+                  </p>
                 </div>
 
               </div>

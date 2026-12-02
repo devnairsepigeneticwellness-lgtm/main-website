@@ -85,8 +85,7 @@ export default function Footer({ onOpenBooking }: { onOpenBooking?: () => void }
               <li><Link href="/professionals" className="hover:text-[#DFBD83] transition-colors">Our Professionals</Link></li>
               <li><Link href="/programmes#internships" className="hover:text-[#DFBD83] transition-colors">Psychology Internships</Link></li>
               <li><Link href="/programmes#mentorship" className="hover:text-[#DFBD83] transition-colors">Practitioner Mentorship</Link></li>
-              <li><Link href="/programmes#corporate" className="hover:text-[#DFBD83] transition-colors">Corporate Workshops</Link></li>
-              <li><Link href="/programmes#corporate" className="hover:text-[#DFBD83] transition-colors">CSR (Corporate Social Responsibility)</Link></li>
+              <li><Link href="/programmes#corporate" className="hover:text-[#DFBD83] transition-colors">Corporate Workshops &amp; CSR</Link></li>
               <li><Link href="/programmes#educational" className="hover:text-[#DFBD83] transition-colors">Educational Ecosystem Empowerment</Link></li>
               <li><Link href="/events" className="hover:text-[#DFBD83] transition-colors">Workshops &amp; Events Gallery</Link></li>
             </ul>
@@ -171,18 +170,8 @@ export default function Footer({ onOpenBooking }: { onOpenBooking?: () => void }
             &copy; 2026 Nair&apos;s Epigenetic Wellness (N.E.W.). All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-            <a
-              href={SOCIAL_LINKS.linkedin.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#DFBD83] transition-colors flex items-center gap-1.5"
-            >
-              <LinkedInIcon className="w-3.5 h-3.5 text-[#DFBD83]" />
-              <span>LinkedIn</span>
-            </a>
-            <span className="text-[#C8D6C6]/30 hidden sm:inline">&bull;</span>
-            <Link href="/about" className="hover:text-[#DFBD83] transition-colors">Privacy &amp; Confidentiality</Link>
-            <Link href="/about" className="hover:text-[#DFBD83] transition-colors">Clinical Ethics</Link>
+            <Link href="/about" className="hover:text-[#DFBD83] transition-colors">About &amp; Clinical Ethics</Link>
+            <Link href="/book-consultation" className="hover:text-[#DFBD83] transition-colors">Book Consultation</Link>
             <Link href="/contact" className="hover:text-[#DFBD83] transition-colors">Contact</Link>
           </div>
         </div>

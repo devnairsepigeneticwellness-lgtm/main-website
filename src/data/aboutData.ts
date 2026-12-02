@@ -11,16 +11,6 @@ export interface AboutCopy {
     p1: string;
     p2: string;
   };
-  founder: {
-    heading: string;
-    title: string;
-    credentials: string;
-    p1: string;
-    p2: string;
-    p3: string;
-    p4: string;
-    p5: string;
-  };
   epigenetics: {
     heading: string;
     subtitle: string;
@@ -30,30 +20,6 @@ export interface AboutCopy {
     heading: string;
     principles: {
       num: string;
-      title: string;
-      desc: string;
-    }[];
-  };
-  workshops: {
-    heading: string;
-    tagline: string;
-    intro: string;
-    programAreas: string[];
-    upcomingEvent: {
-      title: string;
-      date: string;
-      time: string;
-      mode: string;
-      location: string;
-      registration: string;
-      note: string;
-    };
-    inAction: {
-      heading: string;
-      subheading: string;
-      desc: string;
-    };
-    galleryCategories: {
       title: string;
       desc: string;
     }[];
@@ -72,16 +38,6 @@ export interface AboutCopy {
       title: string;
       desc: string;
     };
-  };
-  footerCta: {
-    brand: string;
-    tagline: string;
-    servicesList: string[];
-    buttons: {
-      label: string;
-      actionType: "booking" | "link";
-      href?: string;
-    }[];
   };
 }
 
@@ -102,18 +58,6 @@ export const aboutCopy: AboutCopy = {
     p2: "Our approach is integrative and person-centred. We recognise that every individual has a unique psychological, emotional, physical, social, family, spiritual and environmental context. Our aim is to understand the whole person rather than focus only on a single concern.",
   },
 
-  founder: {
-    heading: "Meet Ajit Kumar Nair",
-    title: "Ajit Kumar Nair",
-    credentials:
-      "Founder | Counselling Psychologist | Rehabilitation Counselor (RCI) | Clinical Hypnotherapist",
-    p1: "Ajit Kumar Nair is a Counselling Psychologist and Rehabilitation Counselor with extensive experience in counselling, psychotherapy, mental health rehabilitation, training, and wellbeing.",
-    p2: "His professional training includes Clinical Psychology, Applied Psychology, Guidance and Counselling, Rehabilitation Psychology, and Clinical Hypnotherapy, along with specialised training in approaches such as Cognitive Behaviour Therapy (CBT), Rational Emotive Behaviour Therapy (REBT), Dialectical Behaviour Therapy (DBT), Acceptance and Commitment Therapy (ACT), Interpersonal Therapy (IPT), Emotionally Focused Therapy, and Mindfulness.",
-    p3: "His work extends across individual counselling, psychotherapy, rehabilitation, emotional wellbeing, mindfulness, training, and professional development.",
-    p4: "Ajit also brings a distinctive perspective from his earlier professional experience as a mariner, followed by his transition into psychology and mental health. This combination of professional and life experience informs his practical, adaptable, and human-centred approach to wellbeing.",
-    p5: "At N.E.W., his focus is on helping people understand themselves better, develop practical psychological skills, and create meaningful and sustainable changes in their lives.",
-  },
-
   epigenetics: {
     heading: "What Is Epigenetics?",
     subtitle: "Understanding the interaction between our biology and our environment",
@@ -132,7 +76,7 @@ export const aboutCopy: AboutCopy = {
       {
         num: "01",
         title: "Understand the person.",
-        desc: "We recognise that every individual has a unique psychological, emotional, physical, social, family, spiritual and environmental context.",
+        desc: "We listen deeply to your personal story, lived experiences, and values rather than reducing care to a single concern or label.",
       },
       {
         num: "02",
@@ -148,60 +92,6 @@ export const aboutCopy: AboutCopy = {
         num: "04",
         title: "Create meaningful change.",
         desc: "We work towards sustainable shifts in wellbeing, stronger resilience, healthier boundaries, and personal autonomy.",
-      },
-    ],
-  },
-
-  workshops: {
-    heading: "UPCOMING WORKSHOPS & EVENTS",
-    tagline: "Learn. Reflect. Practise. Grow.",
-    intro:
-      "N.E.W. regularly conducts workshops and learning experiences designed to make psychological knowledge practical and accessible.",
-    programAreas: [
-      "Suicide Prevention",
-      "Stress management",
-      "Mindfulness",
-      "Emotional regulation",
-      "Self-awareness and emotional intelligence",
-      "Relationships and communication",
-      "Non-Violent Communication",
-      "Parenting and family wellbeing",
-      "Mental health awareness",
-      "Workplace wellbeing",
-      "Student wellbeing",
-      "Personal growth and self-development",
-      "Professional training for counsellors and helping professionals",
-    ],
-    upcomingEvent: {
-      title: "SCHOOL COUNSELLING SKILLS",
-      date: "21.10.26",
-      time: "7-9PM",
-      mode: "Online",
-      location: "GOOGLE MEET",
-      registration: "via Whatsapp",
-      note: "New workshops and events are added regularly. Follow our updates or contact us to know about upcoming programs.",
-    },
-    inAction: {
-      heading: "OUR WORKSHOPS IN ACTION",
-      subheading: "Learning is more meaningful when it is experienced.",
-      desc: "From interactive psychological skills sessions to mindfulness programs and professional training, our workshops are designed to encourage participation, reflection, discussion, and practical application.",
-    },
-    galleryCategories: [
-      {
-        title: "Mindfulness Sessions",
-        desc: "Practical experiences in awareness, attention, relaxation, and emotional wellbeing.",
-      },
-      {
-        title: "Psychology & Mental Health Workshops",
-        desc: "Interactive sessions that make psychological concepts understandable and applicable.",
-      },
-      {
-        title: "Professional Training",
-        desc: "Learning experiences for counsellors, educators, mental health professionals, and other helping professionals.",
-      },
-      {
-        title: "Wellbeing Programs",
-        desc: "Sessions focused on resilience, emotional intelligence, communication, relationships, and personal growth.",
       },
     ],
   },
@@ -238,34 +128,5 @@ export const aboutCopy: AboutCopy = {
       title: "A Safe and Respectful Space",
       desc: "We strive to create an environment where individuals can explore their concerns with dignity, respect, confidentiality, and without unnecessary judgement.",
     },
-  },
-
-  footerCta: {
-    brand: "Nair's Epigenetic Wellness",
-    tagline: "Because wellbeing begins with understanding yourself.",
-    servicesList: [
-      "Counselling",
-      "Psychotherapy",
-      "Mindfulness",
-      "Psychological Skills",
-      "Training",
-      "Wellbeing Programs",
-    ],
-    buttons: [
-      {
-        label: "BOOK A CONSULTATION",
-        actionType: "booking",
-      },
-      {
-        label: "EXPLORE OUR ASSESSMENT",
-        actionType: "link",
-        href: "/screening",
-      },
-      {
-        label: "VIEW UPCOMING EVENTS",
-        actionType: "link",
-        href: "/events",
-      },
-    ],
   },
 };

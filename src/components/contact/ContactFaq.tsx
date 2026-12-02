@@ -9,20 +9,12 @@ export default function ContactFaq() {
 
   const faqs = [
     {
-      q: "How do I enquire about a service?",
-      a: "You can complete the enquiry form, call or contact N.E.W. through WhatsApp.",
-    },
-    {
       q: "Can I enquire about internships and mentorship programmes?",
       a: "Yes. Select the relevant programme in the enquiry form or contact the team directly.",
     },
     {
       q: "Can organisations request workshops?",
       a: "Organisations can contact N.E.W. to discuss their learning requirements and possible workshop options.",
-    },
-    {
-      q: "Are online consultations available?",
-      a: "Availability depends on the service and individual circumstances. Please contact the team for current details.",
     },
     {
       q: "How soon will I receive a response?",

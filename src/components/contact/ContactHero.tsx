@@ -3,8 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronRight, ArrowDown, MessageCircle, Phone, Sparkles, Shield, HeartHandshake } from "lucide-react";
-import { CONTACT_INFO, getWhatsAppUrl } from "@/components/SocialIcons";
+import { ChevronRight, ArrowDown, MessageCircle, Sparkles, Shield, HeartHandshake } from "lucide-react";
+import { getWhatsAppUrl } from "@/components/SocialIcons";
 
 interface ContactHeroProps {
   onScrollToForm: () => void;
@@ -169,13 +169,8 @@ export default function ContactHero({ onScrollToForm }: ContactHeroProps) {
 
               {/* Bottom Information Card */}
               <div className="relative z-10 bg-[#102E27]/90 backdrop-blur-md rounded-2xl py-3 px-4 border border-[#B58B50]/30 shadow-md flex items-center justify-between text-xs">
-                <span className="text-[#DFBD83] font-medium flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Direct Desk</span>
-                </span>
-                <span className="font-serif text-white tracking-wide">
-                  {CONTACT_INFO.phoneDisplay}
-                </span>
+                <span className="text-[#DFBD83] font-medium">Confidential &amp; Timely</span>
+                <span className="font-serif italic text-white">Indore &bull; Online</span>
               </div>
 
             </div>

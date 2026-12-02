@@ -9,12 +9,8 @@ import AboutHero from "@/components/about/AboutHero";
 import OurStorySection from "@/components/about/OurStorySection";
 import EpigeneticsExplainer from "@/components/about/EpigeneticsExplainer";
 import AboutPhilosophy from "@/components/about/AboutPhilosophy";
-import AboutFounder from "@/components/about/AboutFounder";
 import WhyWeExist from "@/components/about/WhyWeExist";
-import AboutWorkshopsSection from "@/components/about/AboutWorkshopsSection";
 import WhoWeSupport from "@/components/about/WhoWeSupport";
-import AboutApproachTimeline from "@/components/about/AboutApproachTimeline";
-import AboutCtaSection from "@/components/about/AboutCtaSection";
 
 export default function AboutPageClient() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -49,28 +45,17 @@ export default function AboutPageClient() {
         {/* Section 2 — Our Integrative & Person-Centred Approach */}
         <OurStorySection />
 
-        {/* Section 3 — Meet Ajit Kumar Nair (Founder Bio, Mariners background, Modalities) */}
-        <AboutFounder onOpenBooking={() => handleOpenBooking("Consultation with Ajit")} />
-
-        {/* Section 4 — What Is Epigenetics? (Science & Ethics) */}
+        {/* Section 3 — What Is Epigenetics? (Science & Ethics) */}
         <EpigeneticsExplainer />
 
-        {/* Section 5 — Our Philosophy (4 Pillars) */}
+        {/* Section 4 — Our Philosophy (4 Pillars) */}
         <AboutPhilosophy />
 
-        {/* Section 6 — Why Choose N.E.W.? (5 Pillars + Commitments) */}
+        {/* Section 5 — Why Choose N.E.W.? (5 Pillars + Commitments) */}
         <WhyWeExist />
 
-        {/* Section 7 — Workshops & Events (Programs, Live School Counselling, Gallery) */}
-        <AboutWorkshopsSection onOpenBooking={() => handleOpenBooking("Workshops Registration")} />
-
-        {/* Section 8 — Who We Support */}
+        {/* Section 6 — Who We Support */}
         <WhoWeSupport />
-
-        {/* Section 9 — Our Approach in Practice */}
-        <AboutApproachTimeline />
-
-        {/* Section 10 — Closing Statement & 3 CTAs */}
       </main>
 
       {/* Section 11 — Footer */}

@@ -22,7 +22,7 @@ export default function ProgrammesFaq({ onOpenBooking }: ProgrammesFaqProps) {
     },
     {
       q: "Are the programmes delivered online or in person?",
-      a: "Delivery format varies by programme. Many modules are offered via interactive online cohorts, while select workshops, institutional training, and internship activities can be conducted in person at our Kochi centre or host premises.",
+      a: "Delivery format varies by programme. Many modules are offered via interactive online cohorts, while select workshops, institutional training, and internship activities can be conducted in person at our Indore centre or host premises.",
     },
     {
       q: "How do I apply or register for a programme?",

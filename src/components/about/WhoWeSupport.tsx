@@ -18,7 +18,7 @@ export default function WhoWeSupport() {
       title: "Students",
       tagline: "Academic & Developmental Growth",
       desc: "Learners and psychology students interested in emotional resilience, stress management, mental health basics, and personal growth.",
-      href: "/#programmes",
+      href: "/programmes",
       linkText: "Explore Internships & Learning",
       icon: GraduationCap,
     },
@@ -26,7 +26,7 @@ export default function WhoWeSupport() {
       title: "Professionals",
       tagline: "Clinical Mentorship & Practice",
       desc: "Early-career counsellors, educators and healthcare practitioners seeking clinical supervision, boundary mastery, and ethical guidance.",
-      href: "/#programmes",
+      href: "/programmes#mentorship",
       linkText: "Explore Professional Mentorship",
       icon: Briefcase,
     },
@@ -34,14 +34,14 @@ export default function WhoWeSupport() {
       title: "Organisations",
       tagline: "Workplace Wellness & Culture",
       desc: "Corporate teams, institutions and schools looking for impactful workshops, communication labs and sustainable wellbeing programmes.",
-      href: "/#workshops",
+      href: "/events",
       linkText: "Explore Workshops & Training",
       icon: Building2,
     },
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-[#F7F5EF] relative overflow-hidden">
+    <section id="who-we-support" className="py-20 lg:py-28 bg-[#F7F5EF] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}

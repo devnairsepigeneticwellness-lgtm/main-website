@@ -17,17 +17,14 @@ import {
   Filter,
 } from "lucide-react";
 import { servicesCopy } from "@/data/servicesData";
-import { PillarId } from "@/components/services/PillarDetailModal";
 import PractitionerLinks from "@/components/services/PractitionerLinks";
 
 interface ServicesStudioProps {
   onOpenBooking: (serviceName?: string) => void;
-  onOpenModal: (pillar: PillarId) => void;
 }
 
 export default function ServicesStudio({
   onOpenBooking,
-  onOpenModal,
 }: ServicesStudioProps) {
   const [activePillar, setActivePillar] = useState<number>(0);
 
@@ -183,14 +180,6 @@ export default function ServicesStudio({
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
                   <button
                     type="button"
-                    onClick={() => onOpenModal("counselling")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => onOpenBooking("Counselling Consultation")}
                     className="px-5 py-2.5 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-xs font-semibold tracking-wide shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
                   >
@@ -320,14 +309,6 @@ export default function ServicesStudio({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal("psychotherapies")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
                   <button
                     type="button"
                     onClick={() => onOpenBooking("Psychotherapy Consultation")}
@@ -473,14 +454,6 @@ export default function ServicesStudio({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal("hypnotherapy")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
                   <button
                     type="button"
                     onClick={() => onOpenBooking("Clinical Hypnotherapy")}
@@ -675,14 +648,6 @@ export default function ServicesStudio({
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
                   <button
                     type="button"
-                    onClick={() => onOpenModal("rehabilitation")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => onOpenBooking("Online Rehabilitation")}
                     className="px-5 py-2.5 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-xs font-semibold tracking-wide shadow-sm transition-all shrink-0 cursor-pointer inline-flex items-center gap-1.5"
                   >
@@ -829,14 +794,6 @@ export default function ServicesStudio({
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
                   <button
                     type="button"
-                    onClick={() => onOpenModal("renewal")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => onOpenBooking("Renewal Programme")}
                     className="px-5 py-2.5 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-xs font-semibold tracking-wide shadow-sm transition-all shrink-0 cursor-pointer inline-flex items-center gap-1.5"
                   >
@@ -961,14 +918,6 @@ export default function ServicesStudio({
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
                   <button
                     type="button"
-                    onClick={() => onOpenModal("spiritual")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => onOpenBooking("Spiritual Practices Inquiry")}
                     className="px-5 py-2.5 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-xs font-semibold tracking-wide shadow-sm transition-all shrink-0 cursor-pointer inline-flex items-center gap-1.5"
                   >
@@ -1074,14 +1023,6 @@ export default function ServicesStudio({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal("plans")}
-                    className="px-4 py-2.5 rounded-full border border-[#7D6335]/40 hover:bg-[#7D6335]/10 text-[#7D6335] text-xs font-semibold tracking-wide transition-all cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <span>Open Comprehensive Modal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
                   <button
                     type="button"
                     onClick={() => onOpenBooking("Treatment Plans Consultation")}

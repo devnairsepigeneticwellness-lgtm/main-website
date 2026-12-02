@@ -70,12 +70,6 @@ export default function AboutHero({ onOpenBooking }: AboutHeroProps) {
                 Our Approach
               </a>
               <a
-                href="#founder-about"
-                className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8EDE4] text-[#173D34] border border-[#C8D6C6] transition-colors shadow-2xs font-medium"
-              >
-                Meet Ajit Kumar Nair
-              </a>
-              <a
                 href="#epigenetics-section"
                 className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8EDE4] text-[#173D34] border border-[#C8D6C6] transition-colors shadow-2xs font-medium"
               >
@@ -94,11 +88,23 @@ export default function AboutHero({ onOpenBooking }: AboutHeroProps) {
                 Why Choose N.E.W.?
               </a>
               <a
-                href="#workshops-section"
+                href="#who-we-support"
+                className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8EDE4] text-[#173D34] border border-[#C8D6C6] transition-colors shadow-2xs font-medium"
+              >
+                Who We Support
+              </a>
+              <Link
+                href="/professionals"
+                className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8EDE4] text-[#173D34] border border-[#C8D6C6] transition-colors shadow-2xs font-medium"
+              >
+                Meet Our Professionals
+              </Link>
+              <Link
+                href="/events"
                 className="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#E8EDE4] text-[#173D34] border border-[#C8D6C6] transition-colors shadow-2xs font-medium"
               >
                 Workshops &amp; Events
-              </a>
+              </Link>
             </div>
 
             {/* CTAs */}
@@ -180,7 +186,7 @@ export default function AboutHero({ onOpenBooking }: AboutHeroProps) {
                   Holistic Philosophy
                 </span>
                 <span className="font-serif italic text-sm text-[#173D34]">
-                  &ldquo;Understand the whole person rather than focus only on a single concern.&rdquo;
+                  &ldquo;{hero.tagline}&rdquo;
                 </span>
               </div>
 
