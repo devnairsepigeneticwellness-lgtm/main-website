@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle, PhoneCall } from "lucide-react";
-import { CONTACT_INFO } from "@/components/SocialIcons";
+import { ChevronDown } from "lucide-react";
 
-export default function FaqSection({ onOpenBooking }: { onOpenBooking: () => void }) {
+export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
@@ -27,13 +26,6 @@ export default function FaqSection({ onOpenBooking }: { onOpenBooking: () => voi
     {
       q: "What credentials and ethical standards does N.E.W. adhere to?",
       a: "Founder Ajit Kumar Nair is a qualified Counselling Psychologist and a registered Rehabilitation Counselor with the Rehabilitation Council of India (RCI). All clinical interactions strictly uphold established codes of confidentiality, professional boundaries, and informed client consent.",
-    },
-    {
-      q: "How do I take the first step to book?",
-      a:
-        CONTACT_INFO.phoneDisplay === CONTACT_INFO.whatsappDisplay
-          ? `You can click 'Book a Consultation' on this page, send a message through the contact form, or connect directly via phone or WhatsApp (${CONTACT_INFO.phoneDisplay}). Our team will guide you through scheduling a convenient time slot and answer any preliminary questions.`
-          : `You can click 'Book a Consultation' on this page, send a message through the contact form, or connect directly via phone (${CONTACT_INFO.phoneDisplay}) or WhatsApp (${CONTACT_INFO.whatsappDisplay}). Our team will guide you through scheduling a convenient time slot and answer any preliminary questions.`,
     },
   ];
 
@@ -94,33 +86,6 @@ export default function FaqSection({ onOpenBooking }: { onOpenBooking: () => voi
               </div>
             );
           })}
-        </div>
-
-        {/* Still have questions */}
-        <div className="mt-12 text-center p-8 rounded-2xl bg-[#DEE7DB] border border-[#C5D4C2] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="text-left">
-            <h4 className="font-serif text-xl font-medium text-[#173D34]">
-              Have a specific question not covered here?
-            </h4>
-            <p className="text-xs sm:text-sm text-[#465A4F] mt-1 font-light">
-              Reach out directly to speak with our admissions and consultation team.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={onOpenBooking}
-              className="px-5 py-2.5 rounded-full bg-[#1E3F35] text-[#F7F5EF] text-xs sm:text-sm font-medium hover:bg-[#285246] transition-all"
-            >
-              Ask a Question
-            </button>
-            <a
-              href={CONTACT_INFO.phoneHref}
-              className="px-4 py-2.5 rounded-full border border-[#1E3F35] bg-[#EAF0E7] text-[#1E3F35] text-xs sm:text-sm font-medium hover:bg-[#1E3F35] hover:text-[#DFBD83] flex items-center gap-1.5 transition-all"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-[#7D6335]" />
-              <span>Call Team</span>
-            </a>
-          </div>
         </div>
 
       </div>

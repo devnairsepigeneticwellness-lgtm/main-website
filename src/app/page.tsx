@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
-import ApproachRoadmap from "@/components/ApproachRoadmap";
 import FounderSection from "@/components/FounderSection";
 import ProgrammesSection from "@/components/ProgrammesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -56,10 +55,7 @@ export default function HomePage() {
         {/* Section 5 — Core Services Showcase */}
         <ServicesSection onOpenBooking={handleOpenBooking} />
 
-        {/* Section 6 — The N.E.W. Method & Approach */}
-        <ApproachRoadmap onOpenBooking={() => handleOpenBooking("Counselling")} />
-
-        {/* Section 7 — Founder Spotlight: Ajit Kumar Nair */}
+        {/* Section 6 — Founder Spotlight: Ajit Kumar Nair */}
         <FounderSection onOpenBooking={() => handleOpenBooking("Consultation — Ajit Kumar Nair")} />
 
         {/* Section 8 — Professional Programmes, Internships & Corporate */}
@@ -69,7 +65,7 @@ export default function HomePage() {
         <TestimonialsSection />
 
         {/* Section 11 — FAQ Accordion */}
-        <FaqSection onOpenBooking={() => handleOpenBooking("Counselling")} />
+        <FaqSection />
 
         {/* Section 12 — Direct Contact & Booking Inquiries */}
         <ContactSection />

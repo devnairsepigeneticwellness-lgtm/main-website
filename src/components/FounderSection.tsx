@@ -44,19 +44,14 @@ export default function FounderSection({ onOpenBooking }: { onOpenBooking: () =>
                   <div className="absolute inset-0 rounded-t-[180px] rounded-b-3xl border border-[#DFBD83]/20 pointer-events-none" />
                 </div>
 
-                {/* Bottom Signature Card */}
-                <div className="relative z-10 mt-auto bg-[#1E3F35]/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-[#DFBD83]/40 text-left shadow-lg">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#F7F5EF]">
-                      Ajit Kumar Nair
-                    </h3>
-                    <div className="p-1 rounded-full bg-[#DFBD83]/20 text-[#DFBD83] border border-[#DFBD83]/40">
-                      <ShieldCheck className="w-4 h-4 text-[#DFBD83]" />
-                    </div>
-                  </div>
+                {/* Bottom Signature Card (name & bio sit in the right column) */}
+                <div className="relative z-10 mt-auto bg-[#1E3F35]/95 backdrop-blur-md rounded-2xl p-4 border border-[#DFBD83]/40 text-left shadow-lg flex items-center justify-between gap-3">
                   <p className="text-[11px] text-[#E8EDE4]/90 leading-relaxed font-light">
                     Former mariner turned clinical practitioner, blending global life resilience with psychological depth.
                   </p>
+                  <div className="p-1.5 rounded-full bg-[#DFBD83]/20 text-[#DFBD83] border border-[#DFBD83]/40 shrink-0">
+                    <ShieldCheck className="w-4 h-4 text-[#DFBD83]" />
+                  </div>
                 </div>
 
               </div>

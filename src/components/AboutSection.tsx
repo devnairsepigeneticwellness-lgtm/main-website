@@ -24,8 +24,8 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#173D34] leading-[1.18] tracking-tight">
-            The Science &amp; Philosophy of{" "}
-            <span className="italic text-[#2F5A48] block mt-1">Epigenetic Wellbeing.</span>
+            Integrative,{" "}
+            <span className="italic text-[#2F5A48] block mt-1">Person-Centred Wellbeing.</span>
           </h2>
 
           <p className="mt-6 font-sans text-base sm:text-lg text-[#3F5448] leading-relaxed font-light">
@@ -97,7 +97,7 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
                 <div className="flex items-center gap-2">
                   <Leaf className="w-5 h-5 text-[#DFBD83]" />
                   <span className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#DFBD83]">
-                    Holistic Philosophy
+                    Client Care Standard
                   </span>
                 </div>
                 <span className="text-xs px-2.5 py-1 rounded-full bg-[#DFBD83]/20 border border-[#DFBD83]/40 text-[#DFBD83]">

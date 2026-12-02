@@ -80,7 +80,7 @@ export const PROFESSIONALS: Professional[] = [
     image: "/drDeepaJain.jpeg",
     initials: "DJ",
     shortBio:
-      "Dr. Deepa Jain is a PhD holder in Clinical Hypnotherapy and skilled Counselling Psychologist committed to promoting emotional wellbeing, resilience, and personal growth. She is a Certified ACT (Acceptance and Commitment Therapy), Clinical Hypnotherapist Therapist and Art Therapy Practitioner.",
+      "Dr. Deepa Jain is a PhD holder in Clinical Hypnotherapy and skilled Counselling Psychologist committed to promoting emotional wellbeing, resilience, and personal growth. She is a Certified ACT (Acceptance and Commitment Therapy) Therapist, Clinical Hypnotherapist, and Art Therapy Practitioner.",
     fullBio: [
       "With extensive experience working across diverse populations including children, adolescents, adults, and families, she integrates cognitive-behavioral, experiential, expressive, art therapy, and mindfulness-based approaches to address a wide range of emotional and behavioural difficulties.",
       "Her practice provides a secure, reflective space where clients can explore deeply held concerns, release emotional blockages through expressive art and hypnotherapy, and cultivate values-aligned living."
@@ -111,9 +111,9 @@ export const PROFESSIONALS: Professional[] = [
       "Mindfulness-Based Interventions"
     ],
     approach:
-      "Integrates cognitive-behavioral, experiential, expressive, art therapy, and mindfulness-based approaches to address emotional and behavioural difficulties, tailored to the person's unique developmental and emotional stage.",
+      "Tailors therapeutic work to each client's developmental and emotional stage, combining psychological insight with creative expression and subconscious alignment.",
     quote:
-      "Promoting emotional wellbeing, resilience, and personal growth through evidence-based psychological insight and creative therapeutic expression."
+      "Healing deepens when evidence-based psychological care meets creative expression and genuine human warmth."
   },
   {
     id: "zainab-aarsiwala",
