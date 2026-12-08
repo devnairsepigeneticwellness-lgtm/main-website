@@ -148,11 +148,11 @@ export default function Navbar({ onOpenBooking, currentPage }: NavbarProps) {
     {
       title: "Cognitive Psychotherapy (CBT/REBT)",
       desc: "Structured rational reframing of distressful thought patterns.",
-      href: "/services#psychotherapies",
+      href: "/services#psychotherapy",
       icon: Brain,
     },
     {
-      title: "Clinical Hypnotherapy",
+      title: "Hypnotherapy",
       desc: "Subconscious alignment, somatic ease & deep stress resolution.",
       href: "/services#hypnotherapy",
       icon: Sparkles,

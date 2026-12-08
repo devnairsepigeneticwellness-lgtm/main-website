@@ -34,7 +34,7 @@ export default function TestimonialsSection() {
         "In the hypnotherapy and mindfulness sessions, I learned how to calm my physical nervous system during panic surges. The tools I developed here have stayed with me as my daily grounding foundation.",
       author: "K. Nair",
       role: "Consultant & Parent",
-      context: "Clinical Hypnotherapy & Mindfulness",
+      context: "Hypnotherapy & Mindfulness",
       location: "Kochi / Online",
     },
   ];

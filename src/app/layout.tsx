@@ -20,13 +20,13 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Nair's Epigenetic Wellness (N.E.W.) | Understand Yourself. Transform Your Wellbeing.",
   description:
-    "A premier wellness organisation offering counselling, psychotherapy, clinical hypnotherapy, online rehabilitation, and professional training founded by Ajit Kumar Nair.",
+    "A premier wellness organisation offering counselling, psychotherapy, hypnotherapy, online rehabilitation, and professional training founded by Ajit Kumar Nair.",
   keywords: [
     "Epigenetic Wellness",
     "Counselling Psychologist",
     "Psychotherapy",
     "Ajit Kumar Nair",
-    "Clinical Hypnotherapy",
+    "Hypnotherapy",
     "Rehabilitation Counselor",
     "Mental Health",
     "Mindfulness",

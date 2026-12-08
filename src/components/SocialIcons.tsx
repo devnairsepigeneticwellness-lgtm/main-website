@@ -1,15 +1,15 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 
-// TODO(client-input): Confirm Google Maps Place URL below (Task 5.1).
+// TODO(client-input): Confirm named Google Maps Place URL if available (currently pinned to exact coordinates).
 export const CONTACT_INFO = {
-  phoneDisplay: "+91 94464 67779",
-  phoneHref: "tel:+919446467779",
+  phoneDisplay: "+91 96333 04449",
+  phoneHref: "tel:+919633304449",
   whatsappDisplay: "+91 94464 67779",
   whatsappDigits: "919446467779",
   email: "ajit.navy@gmail.com",
   googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Indore%2C+Madhya+Pradesh%2C+India",
+    "https://www.google.com/maps/search/?api=1&query=22.697478109264193%2C75.83228348320603",
 } as const;
 
 export function getWhatsAppUrl(

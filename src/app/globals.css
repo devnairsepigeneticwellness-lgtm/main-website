@@ -87,3 +87,9 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
+/* Balanced flex wrapping with fallback for compact pill/tag lists */
+.flex-wrap-balance {
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+

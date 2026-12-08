@@ -83,8 +83,8 @@ const SERVICE_LIST = [
     recommended: false,
   },
   {
-    id: "Therapy",
-    title: "Therapy",
+    id: "Hypnotherapy",
+    title: "Hypnotherapy",
     desc: "Subconscious alignment, somatic ease & nervous system reset.",
     icon: Sparkles,
     recommended: false,

@@ -4,7 +4,7 @@ const VALID_ENQUIRY_TYPES = [
   "General Enquiry",
   "Counselling",
   "Psychotherapy",
-  "Clinical Hypnotherapy",
+  "Hypnotherapy",
   "Online Rehabilitation",
   "Renewal",
   "Internship Programme",

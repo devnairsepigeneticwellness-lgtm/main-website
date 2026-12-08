@@ -37,10 +37,11 @@ export default function ServicesStudio({
   const [spiritualIndex, setSpiritualIndex] = useState<number>(0);
   const [planIndex, setPlanIndex] = useState<number>(0);
 
-  // Sync URL hash (e.g. #counselling, #psychotherapies) to the active pillar tab
+  // Sync URL hash (e.g. #counselling, #psychotherapy) to the active pillar tab
   useEffect(() => {
     const hashToPillar: Record<string, number> = {
       "#counselling": 0,
+      "#psychotherapy": 1,
       "#psychotherapies": 1,
       "#hypnotherapy": 2,
       "#rehabilitation": 3,
@@ -62,13 +63,13 @@ export default function ServicesStudio({
   }, []);
 
   const pillarsNav = [
-    { id: 0, num: "01", label: "Counselling", badge: `${servicesCopy.counselling.streams.length} Streams`, icon: Heart },
-    { id: 1, num: "02", label: "Psychotherapies", badge: `${servicesCopy.psychotherapies.items.length} Modalities`, icon: Brain },
-    { id: 2, num: "03", label: "Hypnotherapy", badge: "Subconscious", icon: Sparkles },
-    { id: 3, num: "04", label: "Online Rehabilitation", badge: "Remote Care", icon: Shield },
-    { id: 4, num: "05", label: "Renewal", badge: "3 Phases", icon: Compass },
-    { id: 5, num: "06", label: "Spiritual Practices", badge: "Consciousness", icon: Sun },
-    { id: 6, num: "07", label: "Treatment Plans", badge: "5 Formats", icon: Layers },
+    { id: 0, num: "01", label: "Counselling", icon: Heart },
+    { id: 1, num: "02", label: "Psychotherapy", icon: Brain },
+    { id: 2, num: "03", label: "Hypnotherapy", icon: Sparkles },
+    { id: 3, num: "04", label: "Online Rehabilitation", icon: Shield },
+    { id: 4, num: "05", label: "Renewal", icon: Compass },
+    { id: 5, num: "06", label: "Spiritual Practices", icon: Sun },
+    { id: 6, num: "07", label: "Treatment Plans", icon: Layers },
   ];
 
   // Counselling category filtering
@@ -131,16 +132,9 @@ export default function ServicesStudio({
                   </span>
                   <Icon className={`w-4 h-4 ${isActive ? "text-[#DFBD83]" : "text-[#1E3F35]"}`} />
                 </div>
-                <div>
-                  <h4 className="font-serif text-sm sm:text-base font-medium leading-tight">
-                    {item.label}
-                  </h4>
-                  <span className={`text-[10px] font-sans font-medium block mt-0.5 ${
-                    isActive ? "text-[#E8EDE4]/80" : "text-[#62776A]"
-                  }`}>
-                    {item.badge}
-                  </span>
-                </div>
+                <h4 className="font-serif text-sm sm:text-base font-medium leading-tight">
+                  {item.label}
+                </h4>
               </button>
             );
           })}
@@ -259,13 +253,6 @@ export default function ServicesStudio({
                           {stream.closing}
                         </p>
                       )}
-
-                      <div className="mb-4">
-                        <PractitionerLinks
-                          professionalIds={stream.professionalIds}
-                          label="Available With"
-                        />
-                      </div>
                     </div>
 
                     <div className="pt-3 border-t border-[#C8D6C6] flex items-center justify-between">
@@ -294,7 +281,7 @@ export default function ServicesStudio({
                 <div>
                   <div className="inline-flex items-center gap-2 mb-2">
                     <span className="text-xs font-mono font-bold text-[#7D6335] uppercase tracking-wider bg-[#E6EEE3] px-2.5 py-0.5 rounded-full border border-[#C8D6C6]">
-                      02. PSYCHOTHERAPIES
+                      02. PSYCHOTHERAPY
                     </span>
                     <span className="text-xs text-[#556A5E] font-medium">10 Evidence-Based Approaches</span>
                   </div>
@@ -456,7 +443,7 @@ export default function ServicesStudio({
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-auto">
                   <button
                     type="button"
-                    onClick={() => onOpenBooking("Clinical Hypnotherapy")}
+                    onClick={() => onOpenBooking("Hypnotherapy")}
                     className="px-5 py-2.5 rounded-full bg-[#1E3F35] hover:bg-[#285246] text-[#F7F5EF] text-xs font-semibold tracking-wide shadow-sm transition-all shrink-0 cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <span>Book Hypnotherapy</span>
@@ -548,7 +535,7 @@ export default function ServicesStudio({
                   <div className="space-y-3">
                     {servicesCopy.hypnotherapy.sessionStages.stages.map((st, idx) => (
                       <div key={idx} className="p-5 rounded-2xl bg-white border border-[#C8D6C6]">
-                        <span className="text-xs font-mono font-bold text-[#7D6335] block mb-1">STAGE 0{idx + 1}</span>
+                        <span className="text-xs font-mono font-bold text-[#7D6335] block mb-1">Stage 0{idx + 1}</span>
                         <h5 className="font-serif text-base sm:text-lg font-medium text-[#173D34] mb-1">{st.title}</h5>
                         <p className="text-xs sm:text-sm text-[#465A4F] font-light leading-relaxed">{st.desc}</p>
                       </div>
@@ -1140,9 +1127,9 @@ export default function ServicesStudio({
                   <button
                     type="button"
                     onClick={() => onOpenBooking("Treatment Plans Consultation")}
-                    className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#DFBD83] hover:bg-[#c9a76d] text-[#102E27] text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#DFBD83] hover:bg-[#c9a76d] text-[#102E27] text-xs font-semibold tracking-wider transition-colors cursor-pointer"
                   >
-                    BOOK A CONSULTATION
+                    {servicesCopy.supportPlans.decisionHelper.actions[0].label}
                   </button>
                 </div>
               </div>

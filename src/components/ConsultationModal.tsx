@@ -29,7 +29,7 @@ function normalizeService(raw?: string): string {
     return "Counselling";
   }
   if (raw === "Individual Counselling") return "Counselling";
-  if (raw === "Clinical Hypnotherapy") return "Therapy";
+  if (raw === "Clinical Hypnotherapy") return "Hypnotherapy";
   if (raw === "Online Rehabilitation (RCI)") return "Online Rehabilitation";
   if (raw === "Mindfulness & Somatic Calm" || raw === "Mindfulness & Somatic") return "Mindfulness";
   return raw;
@@ -224,7 +224,7 @@ export default function ConsultationModal({
                       "Professional Team Enquiry",
                       "Counselling",
                       "Psychotherapy",
-                      "Therapy",
+                      "Hypnotherapy",
                       "Online Rehabilitation",
                       "Renewal Programme",
                       "Mindfulness",
@@ -245,7 +245,7 @@ export default function ConsultationModal({
                     <optgroup label="Clinical Pathways" className="bg-[#E6EEE3] text-[#173D34]">
                       <option value="Counselling">Counselling</option>
                       <option value="Psychotherapy">Cognitive Psychotherapy (CBT/REBT)</option>
-                      <option value="Therapy">Therapy</option>
+                      <option value="Hypnotherapy">Hypnotherapy</option>
                       <option value="Online Rehabilitation">Online Rehabilitation</option>
                       <option value="Renewal Programme">Renewal Programme</option>
                       <option value="Mindfulness">Mindfulness</option>

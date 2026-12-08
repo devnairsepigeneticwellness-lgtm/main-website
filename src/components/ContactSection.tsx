@@ -103,7 +103,7 @@ export default function ContactSection() {
             
             <div className="mb-8">
               <span className="text-xs uppercase tracking-widest text-[#7D6335] font-semibold block">
-                Appointment Inquiry
+                Appointment Enquiry
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#173D34] mt-1">
                 Schedule a Consultation
@@ -187,12 +187,15 @@ export default function ContactSection() {
                     >
                       <option value="Counselling">Counselling</option>
                       <option value="Psychotherapy">Psychotherapy</option>
-                      <option value="Therapy">Therapy</option>
+                      <option value="Hypnotherapy">Hypnotherapy</option>
                       <option value="Online Rehabilitation">Online Rehabilitation</option>
                       <option value="Renewal Programme">Renewal Programme</option>
+                      <option value="Spiritual Practices">Spiritual Practices</option>
                       <option value="Mindfulness">Mindfulness</option>
                       <option value="Professional Internship">Psychology Internship</option>
+                      <option value="Mentorship">Mentorship</option>
                       <option value="Corporate Workshop">Corporate / Institutional Training</option>
+                      <option value="CSR Programmes">CSR Programmes</option>
                       <option value="Exploratory Consultation">Exploratory Consultation (Unsure)</option>
                     </select>
                   </div>
@@ -238,7 +241,7 @@ export default function ContactSection() {
                 </div>
 
                 <p className="text-center text-[11px] text-[#556A5E] font-light">
-                  All inquiries are kept under strict clinical confidentiality. We respect your privacy.
+                  All enquiries are kept under strict clinical confidentiality. We respect your privacy.
                 </p>
               </form>
             )}

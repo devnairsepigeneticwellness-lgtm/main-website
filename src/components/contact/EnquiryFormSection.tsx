@@ -18,7 +18,7 @@ export const ENQUIRY_TYPE_OPTIONS = [
   "General Enquiry",
   "Counselling",
   "Psychotherapy",
-  "Clinical Hypnotherapy",
+  "Hypnotherapy",
   "Online Rehabilitation",
   "Renewal",
   "Internship Programme",

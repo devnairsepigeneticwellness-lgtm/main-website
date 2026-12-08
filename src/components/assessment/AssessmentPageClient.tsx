@@ -12,12 +12,14 @@ import {
   ArrowRight,
   Check,
   ArrowUpRight,
+  PhoneCall,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
 import ProfessionalProfileModal from "@/components/professionals/ProfessionalProfileModal";
 import { PROFESSIONALS, Professional } from "@/data/professionalsData";
+import { servicesCopy } from "@/data/servicesData";
 
 const CHECKLIST_ITEMS = [
   "Persistent fatigue or mental exhaustion that does not go away even after resting or finishing the day's work.",
@@ -219,6 +221,39 @@ export default function AssessmentPageClient() {
                       harming yourself or someone else, please seek urgent professional or emergency
                       support rather than relying on this screening.
                     </p>
+                  </div>
+
+                  {/* Crisis & Emergency Helplines */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    {servicesCopy.supportPlans.crisis.helplines.map((hl) => (
+                      <div
+                        key={hl.name}
+                        className="p-3.5 rounded-xl bg-white border border-[#F3C7C4] flex flex-col justify-between text-xs"
+                      >
+                        <div>
+                          <span className="text-[10px] text-[#8C6239] uppercase font-bold block mb-0.5">
+                            {hl.name}
+                          </span>
+                          <span className="font-bold text-[#173D34] text-sm block">
+                            {hl.number}
+                          </span>
+                        </div>
+                        <div className="mt-2 pt-2 border-t border-[#EAE1D4] flex items-center justify-between gap-2">
+                          <span className="text-[11px] text-[#5D7065] font-light">
+                            {hl.note}
+                          </span>
+                          {hl.tel && (
+                            <a
+                              href={`tel:${hl.tel}`}
+                              className="text-[#C8433F] font-semibold inline-flex items-center gap-1 hover:underline shrink-0"
+                            >
+                              <PhoneCall className="w-3 h-3" />
+                              <span>Call</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
 

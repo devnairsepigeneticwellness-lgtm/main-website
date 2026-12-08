@@ -77,7 +77,7 @@ export default function FounderSection({ onOpenBooking }: { onOpenBooking: () =>
             <div className="space-y-4 font-sans text-sm sm:text-base text-[#3F5448] leading-relaxed font-light">
               <p>
                 Founder of Nair&apos;s Epigenetic Wellness, bringing clinical depth across counselling psychology,
-                psychotherapy, mental health rehabilitation, clinical hypnotherapy, and professional training.
+                psychotherapy, mental health rehabilitation, hypnotherapy, and professional training.
               </p>
             </div>
 

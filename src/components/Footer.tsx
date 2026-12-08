@@ -59,10 +59,11 @@ export default function Footer({ onOpenBooking }: { onOpenBooking?: () => void }
             </span>
             <ul className="space-y-2 text-xs sm:text-sm font-light text-[#E8EDE4]/80">
               <li><Link href="/services#counselling" className="hover:text-[#DFBD83] transition-colors">Counselling</Link></li>
-              <li><Link href="/services#psychotherapies" className="hover:text-[#DFBD83] transition-colors">Psychotherapy</Link></li>
+              <li><Link href="/services#psychotherapy" className="hover:text-[#DFBD83] transition-colors">Psychotherapy</Link></li>
               <li><Link href="/services#hypnotherapy" className="hover:text-[#DFBD83] transition-colors">Hypnotherapy</Link></li>
               <li><Link href="/services#rehabilitation" className="hover:text-[#DFBD83] transition-colors">Online Rehabilitation</Link></li>
               <li><Link href="/services#renewal" className="hover:text-[#DFBD83] transition-colors">Renewal Programme</Link></li>
+              <li><Link href="/services#spiritual" className="hover:text-[#DFBD83] transition-colors">Spiritual Practices</Link></li>
               <li><Link href="/assessment" className="hover:text-[#DFBD83] transition-colors font-medium text-[#DFBD83]">✦ Self-Assessment &amp; Check-In</Link></li>
             </ul>
             <div className="pt-1">
@@ -87,6 +88,7 @@ export default function Footer({ onOpenBooking }: { onOpenBooking?: () => void }
               <li><Link href="/programmes#mentorship" className="hover:text-[#DFBD83] transition-colors">Practitioner Mentorship</Link></li>
               <li><Link href="/programmes#corporate" className="hover:text-[#DFBD83] transition-colors">Corporate Workshops &amp; CSR</Link></li>
               <li><Link href="/programmes#educational" className="hover:text-[#DFBD83] transition-colors">Educational Ecosystem Empowerment</Link></li>
+              <li><Link href="/programmes#corporate" className="hover:text-[#DFBD83] transition-colors">CSR Programmes</Link></li>
               <li><Link href="/events" className="hover:text-[#DFBD83] transition-colors">Workshops &amp; Events Gallery</Link></li>
             </ul>
           </div>

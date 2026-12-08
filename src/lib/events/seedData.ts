@@ -94,7 +94,7 @@ export const SEED_EVENTS: Event[] = [
     short_description:
       "Evidence-based somatic techniques to down-regulate high-cortisol autonomic states and reset the vagus nerve.",
     description:
-      "Modern cognitive burnout is held deep within the body. This masterclass bridges polyvagal theory, somatic mindfulness, breath regulation, and clinical hypnotherapy tools to help participants restore restorative rest and physical equilibrium.",
+      "Modern cognitive burnout is held deep within the body. This masterclass bridges polyvagal theory, somatic mindfulness, breath regulation, and hypnotherapy tools to help participants restore restorative rest and physical equilibrium.",
     category: "Wellbeing & Somatics",
     start_at: "2026-12-20T11:00:00+05:30",
     end_at: "2026-12-20T14:00:00+05:30",
@@ -274,7 +274,7 @@ export const SEED_GALLERY: GalleryImage[] = [
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
     caption:
       "Ajit Kumar Nair leading the California Hypnosis Institute accredited Level 1 certification.",
-    category: "Clinical Hypnotherapy",
+    category: "Hypnotherapy",
     sort_order: 1,
     is_cover: true,
     is_published: true,

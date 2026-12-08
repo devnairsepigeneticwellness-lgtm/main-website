@@ -103,13 +103,13 @@ export default function LocationDirections() {
               {/* Google Maps Embed Centered on Indore, MP */}
               <iframe
                 title="Nair's Epigenetic Wellness Location Map - Indore, Madhya Pradesh"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117763.55529718429!2d75.793809!3d22.724107!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fcad1b410ddb%3A0x96ec4da356240f4!2sIndore%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d593.8588259203129!2d75.83228348320603!3d22.697478109264193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fdb4bac140c9%3A0xc2a04c429212805a!2sGaurav%20Books%20and%20Stationers!5e0!3m2!1sen!2sin!4v1796714979973!5m2!1sen!2sin"
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: "contrast(1.02) saturate(0.9)" }}
-                allowFullScreen={false}
+                allowFullScreen
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 className="w-full h-full"
               />
 

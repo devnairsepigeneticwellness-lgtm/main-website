@@ -31,7 +31,7 @@ export default function AboutSection({ onOpenBooking }: { onOpenBooking: () => v
           <p className="mt-6 font-sans text-base sm:text-lg text-[#3F5448] leading-relaxed font-light">
             At Nair&apos;s Epigenetic Wellness (N.E.W.), we believe wellbeing begins with understanding
             the experiences, patterns, and environments that shape how we think, feel, and relate.
-            Our approach combines clinical psychology, cognitive behavioural therapies, clinical hypnotherapy,
+            Our approach combines clinical psychology, cognitive behavioural therapies, hypnotherapy,
             and mindfulness into an integrative, person-centered approach.
           </p>
         </div>

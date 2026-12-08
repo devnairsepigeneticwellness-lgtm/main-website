@@ -10,6 +10,20 @@ interface HeroSectionProps {
   onExploreServices: () => void;
 }
 
+const HERO_OFFERINGS = [
+  { label: "Counselling", href: "/services#counselling" },
+  { label: "Psychotherapy", href: "/services#psychotherapy" },
+  { label: "Hypnotherapy", href: "/services#hypnotherapy" },
+  { label: "Online Rehabilitation", href: "/services#rehabilitation" },
+  { label: "Renewal Programme", href: "/services#renewal" },
+  { label: "Spiritual Practices", href: "/services#spiritual" },
+  { label: "Internship", href: "/programmes#internships" },
+  { label: "Mentorship", href: "/programmes#mentorship" },
+  { label: "Corporate Wellbeing", href: "/programmes#corporate" },
+  { label: "Educational Ecosystem Empowerment", href: "/programmes#educational" },
+  { label: "CSR Programmes", href: "/programmes#corporate" },
+] as const;
+
 export default function HeroSection({
   onOpenBooking,
   onExploreServices,
@@ -167,16 +181,26 @@ export default function HeroSection({
               </Link>
             </div>
 
-            {/* Services Statement below CTAs */}
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#495E52] font-sans tracking-wide">
-              <span>Counselling</span>
-              <span className="text-[#9E783E]">•</span>
-              <span>Psychotherapy</span>
-              <span className="text-[#9E783E]">•</span>
-              <span>Mindfulness</span>
-              <span className="text-[#9E783E]">•</span>
-              <span>Professional Training</span>
-            </div>
+            {/* Services & Programmes List directly below CTAs */}
+            <ul
+              aria-label="Services and programmes offered"
+              className="pt-1 flex flex-wrap-balance items-center gap-2 sm:gap-2.5"
+            >
+              {HERO_OFFERINGS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2F7F0]/85 hover:bg-[#1E3F35] text-[#1E3F35] hover:text-[#F7F5EF] border border-[#B8C9B5] hover:border-[#1E3F35] text-xs sm:text-[13px] font-medium tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3F35]"
+                  >
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-[#9E783E] group-hover:bg-[#DFBD83] transition-colors shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
             {/* Trust Badges Bar */}
             <div className="pt-4 border-t border-[#C6D6C4] flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-[#3F5448]">

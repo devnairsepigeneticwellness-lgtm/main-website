@@ -1,23 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MapPin, Sparkles, Users, Brain, Heart, Compass, Shield, ClipboardList } from "lucide-react";
+import { ArrowUpRight, MapPin, Sparkles, Sun, Brain, Heart, Compass, Shield, ClipboardList } from "lucide-react";
 
 interface ServicesSectionProps {
   onOpenBooking: (serviceName?: string) => void;
 }
 
 export default function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-
-  const categories = [
-    { id: "all", label: "All Pathways" },
-    { id: "therapy", label: "Therapy & Counselling" },
-    { id: "clinical", label: "Clinical & Rehabilitation" },
-    { id: "mindfulness", label: "Mindfulness & Renewal" },
-  ];
-
   const services = [
     {
       id: "counselling",
@@ -28,7 +19,6 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       description:
         "A supportive, confidential space to explore personal concerns, emotional difficulties, relationship dynamics, career crossroads, and life transitions.",
       modalities: ["Person-Centered Approach", "Solution-Focused", "Cognitive Reframing"],
-      duration: "50–60 Minutes",
       format: "Online & In-Person",
       bestFor: "Stress, relationship strain, grief, life adjustments, clarity",
       icon: Heart,
@@ -42,7 +32,6 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       description:
         "Evidence-informed psychological therapies tailored to understand deep-seated patterns in thoughts, emotions, core beliefs, and behavioural loops.",
       modalities: ["CBT", "REBT", "DBT Skills", "ACT", "IPT", "EFT"],
-      duration: "60 Minutes",
       format: "Online & In-Person",
       bestFor: "Chronic anxiety, persistent low mood, emotional dysregulation, self-esteem",
       icon: Brain,
@@ -51,12 +40,11 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       id: "hypnotherapy",
       number: "03",
       category: "clinical",
-      title: "Clinical Hypnotherapy",
+      title: "Hypnotherapy",
       subtitle: "Collaborative Focused Attention & Deep Relaxation",
       description:
         "A structured, clinical modality using guided focused attention and somatic calm to address subconscious blocks, habits, psychosomatic stress, and fear responses.",
       modalities: ["Clinical Trance Induction", "Ericksonian Metaphor", "Somatic Calming"],
-      duration: "60–75 Minutes",
       format: "In-Person & Select Online",
       bestFor: "Phobias, stress manifestations, sleep habits, performance anxiety",
       icon: Sparkles,
@@ -70,7 +58,6 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       description:
         "Specialized remote rehabilitation counselling helping individuals rebuild functional independence, coping skills, and community participation.",
       modalities: ["Functional Autonomy", "Coping Adaptation", "Psychosocial Support"],
-      duration: "Multi-Week Structured Plan",
       format: "Secure Remote Platform",
       bestFor: "Psychosocial recovery, neurodivergent adaptation, chronic condition coping",
       icon: Shield,
@@ -84,24 +71,22 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       description:
         "A structured reflective journey designed to alleviate burnout, reconnect with intrinsic strengths, unlearn maladaptive exhaustion habits, and rebuild nourishing daily rhythms.",
       modalities: ["Life-Pacing", "Burnout Recovery", "Values Alignment"],
-      duration: "4–8 Week Pathway",
       format: "One-on-One Guided",
       bestFor: "Burnout, professional fatigue, loss of purpose, emotional replenishment",
       icon: Compass,
     },
     {
-      id: "mindfulness",
+      id: "spiritual",
       number: "06",
       category: "mindfulness",
-      title: "Mindfulness & Somatic Calm",
-      subtitle: "Grounded Present Awareness & Nervous System Regulation",
+      title: "Spiritual Practices",
+      subtitle: "Exploration of Inner Consciousness & Meaning",
       description:
-        "Individual and small-group experiential practices in conscious breathing, somatic body awareness, attention stabilization, and down-regulating acute fight-or-flight states.",
-      modalities: ["MBSR Techniques", "Vagal Regulation", "Breathwork Practice"],
-      duration: "Single or Weekly Series",
-      format: "Online & In-Studio",
-      bestFor: "Overactive mind, panic sensations, nervous exhaustion, emotional resilience",
-      icon: Users,
+        "Optional, belief-aligned modalities tailored exclusively for clients who explicitly request or resonate with spiritual, transpersonal, or inner self-exploration.",
+      modalities: ["Transpersonal Therapy", "Past Life Regression (PLRT)", "Life Between Lives (LBL)"],
+      format: "Optional & Client-Requested",
+      bestFor: "Existential clarity, personal meaning, inner awareness, value alignment",
+      icon: Sun,
     },
     {
       id: "support-plans",
@@ -112,17 +97,11 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       description:
         "Personalised, multi-session therapeutic roadmaps integrating clinical psychological care, progress reviews, and coordinated psychoeducational resources.",
       modalities: ["Goal Formulation", "Progress Metrics", "Multi-Disciplinary Care"],
-      duration: "Collaborative Phased Plan",
       format: "Online & In-Person",
       bestFor: "Complex life challenges, continuous therapeutic guidance, multi-stage recovery",
       icon: ClipboardList,
     },
   ];
-
-  const filteredServices =
-    selectedCategory === "all"
-      ? services
-      : services.filter((s) => s.category === selectedCategory);
 
   return (
     <section id="services" className="py-20 lg:py-28 bg-[#E8EFE5] text-[#24352D] relative overflow-hidden border-b border-[#C8D6C6]">
@@ -133,47 +112,28 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-3 mb-3">
-              <span className="w-6 h-[1px] bg-[#9E783E]" />
-              <span className="text-xs font-semibold tracking-[0.22em] text-[#7D6335] uppercase font-sans">
-                Areas of Clinical &amp; Therapeutic Support
-              </span>
-            </div>
-
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#173D34] leading-[1.18] tracking-tight">
-              Integrative{" "}
-              <span className="italic text-[#2F5A48]">Care Pathways.</span>
-            </h2>
-
-            <p className="mt-4 font-sans text-sm sm:text-base text-[#3F5448] leading-relaxed font-light">
-              Every person brings a unique background, emotional narrative, and set of goals.
-              Explore our structured pathways delivered with empathy, ethical integrity, and clinical precision.
-            </p>
+        <div className="max-w-2xl mb-14">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-6 h-[1px] bg-[#9E783E]" />
+            <span className="text-xs font-semibold tracking-[0.22em] text-[#7D6335] uppercase font-sans">
+              Areas of Clinical &amp; Therapeutic Support
+            </span>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? "bg-[#1E3F35] text-[#DFBD83] shadow-xs"
-                    : "bg-[#DCE7DA] text-[#243A2F] hover:bg-[#D1DDD0] hover:text-[#173D34] border border-[#B8C9B5]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#173D34] leading-[1.18] tracking-tight">
+            Integrative{" "}
+            <span className="italic text-[#2F5A48]">Care Pathways.</span>
+          </h2>
+
+          <p className="mt-4 font-sans text-sm sm:text-base text-[#3F5448] leading-relaxed font-light">
+            Every person brings a unique background, emotional narrative, and set of goals.
+            Explore our structured pathways delivered with empathy, ethical integrity, and clinical precision.
+          </p>
         </div>
 
         {/* Services Grid — Sage Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredServices.map((service) => {
+          {services.map((service) => {
             const Icon = service.icon;
             return (
               <div
@@ -224,11 +184,7 @@ export default function ServicesSection({ onOpenBooking }: ServicesSectionProps)
 
                 {/* Card Footer Details */}
                 <div className="pt-5 border-t border-[#C8D6C5] space-y-4">
-                  <div className="flex items-center justify-between text-xs text-[#4F6457]">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <Clock className="w-3.5 h-3.5 text-[#7D6335]" />
-                      {service.duration}
-                    </span>
+                  <div className="flex items-center text-xs text-[#4F6457]">
                     <span className="flex items-center gap-1.5 font-medium">
                       <MapPin className="w-3.5 h-3.5 text-[#7D6335]" />
                       {service.format}

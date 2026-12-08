@@ -29,11 +29,11 @@ export const PROFESSIONALS: Professional[] = [
     initials: "AN",
     linkedinUrl: FOUNDER_LINKS.linkedin.url,
     shortBio:
-      "Ajit Kumar Nair is the founder of Nair's Epigenetic Wellness. His professional background includes counselling, psychology, rehabilitation, clinical hypnotherapy, training and wellbeing.",
+      "Ajit Kumar Nair is the founder of Nair's Epigenetic Wellness. His professional background includes counselling, psychology, rehabilitation, hypnotherapy, training and wellbeing.",
     fullBio: [
       "His work reflects an interest in psychological understanding, therapeutic approaches and practical skill development in supporting individuals and groups.",
-      "Ajit Kumar Nair brings extensive clinical experience across counselling psychology, psychotherapy, mental health rehabilitation, professional training, and wellbeing programmes. His formal education and advanced training span Clinical Psychology, Applied Psychology, Guidance and Counselling, Rehabilitation Psychology, and Clinical Hypnotherapy.",
-      "His areas of professional training include Cognitive Behaviour Therapy (CBT), Rational Emotive Behaviour Therapy (REBT), Dialectical Behaviour Therapy (DBT), Acceptance and Commitment Therapy (ACT), Interpersonal Therapy (IPT), Emotionally Focused Therapy, mindfulness, clinical hypnotherapy, and psychological skills training.",
+      "Ajit Kumar Nair brings extensive clinical experience across counselling psychology, psychotherapy, mental health rehabilitation, professional training, and wellbeing programmes. His formal education and advanced training span Clinical Psychology, Applied Psychology, Guidance and Counselling, Rehabilitation Psychology, and Hypnotherapy.",
+      "His areas of professional training include Cognitive Behaviour Therapy (CBT), Rational Emotive Behaviour Therapy (REBT), Dialectical Behaviour Therapy (DBT), Acceptance and Commitment Therapy (ACT), Interpersonal Therapy (IPT), Emotionally Focused Therapy, mindfulness, hypnotherapy, and psychological skills training.",
       "Ajit also brings a distinctive, grounded perspective from his earlier career as a mariner, followed by his dedicated transition into psychology and mental health. This combination of vast global experience, cross-cultural awareness, and clinical depth informs his practical, adaptable, and human-centred approach to wellbeing."
     ],
     qualifications: [
@@ -49,7 +49,7 @@ export const PROFESSIONALS: Professional[] = [
       "Psychotherapy",
       "Psychological Wellbeing",
       "Rehabilitation Support",
-      "Clinical Hypnotherapy",
+      "Hypnotherapy",
       "Mindfulness & Meditation Training",
       "Resilience & Coping",
       "Relationships",
@@ -62,7 +62,7 @@ export const PROFESSIONALS: Professional[] = [
       "Acceptance and Commitment Therapy (ACT)",
       "Interpersonal Therapy (IPT)",
       "Emotionally Focused Therapy (EFT)",
-      "Clinical Hypnotherapy",
+      "Hypnotherapy",
       "Mindfulness-Based Cognitive Therapy (MBCT)"
     ],
     approach:
@@ -103,7 +103,7 @@ export const PROFESSIONALS: Professional[] = [
     ],
     modalities: [
       "Acceptance and Commitment Therapy (ACT)",
-      "Clinical Hypnotherapy",
+      "Hypnotherapy",
       "Art Therapy & Expressive Modalities",
       "Cognitive Behavioral Therapy (CBT)",
       "Emotionally Focused Therapy (EFT)",

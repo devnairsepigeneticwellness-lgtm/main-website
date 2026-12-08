@@ -260,7 +260,7 @@ export default function TeamGrid({
                       </Link>
                       <span className="text-[#B58B50]/40">&bull;</span>
                       <Link
-                        href="/services#psychotherapies"
+                        href="/services#psychotherapy"
                         className="inline-flex items-center gap-1 text-[#7D6335] hover:text-[#173D34] transition-colors"
                       >
                         <span>Psychotherapy Modalities</span>

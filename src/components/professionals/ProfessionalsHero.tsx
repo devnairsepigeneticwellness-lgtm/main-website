@@ -179,7 +179,7 @@ export default function ProfessionalsHero({
                     <span className="font-serif italic text-white/90">Person-Centred</span>
                   </div>
                   <p className="text-[11px] text-[#E8EDE4]/80 font-light leading-relaxed">
-                    Counselling Psychology &bull; RCI Rehabilitation &bull; Clinical Hypnotherapy &bull; Couple, Family &amp; Adolescent Care
+                    Counselling Psychology &bull; RCI Rehabilitation &bull; Hypnotherapy &bull; Couple, Family &amp; Adolescent Care
                   </p>
                 </div>
 

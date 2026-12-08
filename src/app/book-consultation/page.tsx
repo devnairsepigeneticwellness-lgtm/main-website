@@ -10,7 +10,7 @@ import { Loader2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Book a Consultation | Nair's Epigenetic Wellness (N.E.W.)",
   description:
-    "Schedule your confidential counselling, psychotherapy or clinical hypnotherapy session with Ajit Kumar Nair and our multidisciplinary clinical team.",
+    "Schedule your confidential counselling, psychotherapy or hypnotherapy session with Ajit Kumar Nair and our multidisciplinary clinical team.",
 };
 
 interface PageProps {

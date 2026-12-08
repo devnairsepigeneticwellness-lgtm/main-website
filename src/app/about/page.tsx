@@ -4,7 +4,7 @@ import AboutPageClient from "@/components/about/AboutPageClient";
 export const metadata: Metadata = {
   title: "About Us | Nair's Epigenetic Wellness",
   description:
-    "Discover Nair's Epigenetic Wellness (N.E.W.), our integrative whole-person philosophy, and founder Ajit Kumar Nair. Providing counselling, psychotherapy, clinical hypnotherapy, and rehabilitation support.",
+    "Discover Nair's Epigenetic Wellness (N.E.W.), our integrative whole-person philosophy, and founder Ajit Kumar Nair. Providing counselling, psychotherapy, hypnotherapy, and rehabilitation support.",
   openGraph: {
     title: "About Us | Nair's Epigenetic Wellness",
     description:

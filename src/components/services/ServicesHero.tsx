@@ -65,25 +65,25 @@ export default function ServicesHero({
             {/* Section Jump Links */}
             <div className="pt-2 flex flex-wrap gap-2 text-xs">
               <a href="#counselling" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                1. Counselling ({servicesCopy.counselling.streams.length} Streams)
+                Counselling
               </a>
-              <a href="#psychotherapies" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                2. Psychotherapies ({servicesCopy.psychotherapies.items.length} Modalities)
+              <a href="#psychotherapy" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
+               Psychotherapy
               </a>
               <a href="#hypnotherapy" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                3. Hypnotherapy
+                Hypnotherapy
               </a>
               <a href="#rehabilitation" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                4. Online Rehabilitation
+                Online Rehabilitation
               </a>
               <a href="#renewal" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                5. Renewal
+               Renewal
               </a>
               <a href="#spiritual" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                6. Spiritual Practices
+               Spiritual Practices
               </a>
               <a href="#support-plans" className="px-3 py-1.5 rounded-full bg-[#173D34] hover:bg-[#204E42] text-[#DFBD83] border border-[#B58B50]/30 transition-colors">
-                7. Treatment &amp; Support Plans
+                 Treatment &amp; Support Plans
               </a>
             </div>
 
@@ -152,7 +152,7 @@ export default function ServicesHero({
                   Integrative Care
                 </h3>
                 <p className="text-xs text-[#E8EDE4]/75 mt-2 max-w-[240px] mx-auto font-light leading-relaxed">
-                  Counselling, psychotherapy, clinical hypnotherapy, rehabilitation and mindfulness tailored to your unique journey.
+                  Counselling, psychotherapy, hypnotherapy, rehabilitation and mindfulness tailored to your unique journey.
                 </p>
               </div>
 

@@ -378,7 +378,7 @@ export const servicesCopy = {
 
   psychotherapies: {
     number: "02",
-    title: "Psychotherapies",
+    title: "Psychotherapy",
     subtitle: "Different approaches for different needs.",
     intro: [
       "Psychotherapy is a deeper form of psychological support that helps people understand patterns in their thoughts, emotions, behaviours, and relationships.",
@@ -494,9 +494,9 @@ export const servicesCopy = {
         desc: "A clinically validated psychological tool where you work actively with a therapist to achieve your specific goals.",
       },
     ],
-    disclaimer: "HYPNOTHERAPY IS NEITHER stage performance OR entertainment Nor mind control or loss of will",
+    disclaimer: "Hypnotherapy is neither stage performance or entertainment, nor mind control or loss of will.",
     brainScience: {
-      title: "HOW HYPNOTHERAPY WORKS IN THE BRAIN",
+      title: "How Hypnotherapy Works in the Brain",
       intro: "During normal daily activity, your brain operates in fast, alert Beta waves focused on active thinking and stress. In a hypnotherapy session, you are guided into slower Alpha and Theta brainwave states, the same natural states experienced during deep relaxation, meditation, or lightday dreaming.",
       changesTitle: "In this relaxed state, three key changes occur:",
       changes: [
@@ -515,7 +515,7 @@ export const servicesCopy = {
       ],
     },
     sessionStages: {
-      title: "WHAT ACTUALLY HAPPENS DURING A SESSION-",
+      title: "What Actually Happens During a Session",
       stages: [
         {
           title: "Goal Setting: Before we begin.",
@@ -589,17 +589,17 @@ export const servicesCopy = {
       ],
     },
     psychologistCare: {
-      title: "Why Choose Clinical Hypnotherapy with a Psychologist?",
-      p1: "Psychological healing doesn't always have to take years of purely logical discussion. By combining standard psychological expertise with clinical hypnotherapy, we treat the mind as a complete system working with both your conscious reasoning and your subconscious emotions. This empowers you to stop struggling against your own mind and align your deepest beliefs with the peace, health, and life you consciously desire.",
+      title: "Why Choose Hypnotherapy with a Psychologist?",
+      p1: "Psychological healing doesn't always have to take years of purely logical discussion. By combining standard psychological expertise with hypnotherapy, we treat the mind as a complete system working with both your conscious reasoning and your subconscious emotions. This empowers you to stop struggling against your own mind and align your deepest beliefs with the peace, health, and life you consciously desire.",
       p2: "Receiving care from a licensed psychologist ensures that your therapy is rooted in rigorous clinical science, professional ethics, and psychological safety.",
-      p3: "it is an evidence-based tool seamlessly integrated into a comprehensive, personalized treatment plan designed just for you Using YOUR focused attention to foster healthy change in you",
+      p3: "It is an evidence-based tool seamlessly integrated into a comprehensive, personalized treatment plan designed just for you, using your focused attention to foster healthy change.",
       disclaimer: "Hypnotherapy is used as a complementary approach and is not presented as a replacement for appropriate medical or psychological care.",
     },
   },
 
   rehabilitation: {
     number: "04",
-    title: "ONLINE REHABILITATION",
+    title: "Online Rehabilitation",
     heading: "Getting Your Life Back on Track",
     intro: [
       "Rehabilitation is a goal-oriented process designed to help you regain, rebuild, and maintain your independence and quality of life.",
@@ -705,7 +705,7 @@ export const servicesCopy = {
 
   renewal: {
     number: "05",
-    title: "RENEWAL",
+    title: "Renewal",
     heading: "A space for starting again.",
     tagline: "Reconnect with your strengths, break unhelpful patterns, and rebuild a resilient path forward.",
     feelingStuck: {
@@ -791,7 +791,7 @@ export const servicesCopy = {
 
   spiritual: {
     number: "06",
-    title: "SPIRITUAL PRACTICES",
+    title: "Spiritual Practices",
     heading: "Exploration of Inner Consciousness & Meaning",
     intro: [
       "At Nair’s Epigenetic Wellness, our core therapeutic services are rooted in evidence-based psychological, neurological, and scientific frameworks.",
@@ -804,7 +804,7 @@ export const servicesCopy = {
     modalities: [
       {
         id: "transpersonal",
-        title: "transpersonal Therapy",
+        title: "Transpersonal Therapy",
         quote: '"Going Beyond the Surface Self to Find Deeper Meaning"',
         desc: "Transpersonal Therapy expands traditional psychological frameworks to include the full spectrum of human experience integrating mental, emotional, somatic, and spiritual aspects of life.",
         epigeneticConnection: "Research in psychoneuroimmunology shows that moving beyond ego-driven stress into states of \"self-transcendence,\" connection, and deep inner meaning reduces systemic stress markers, shifts brainwave activity (Theta/Alpha), and promotes neuroplasticity.",
@@ -843,7 +843,7 @@ export const servicesCopy = {
 
   supportPlans: {
     number: "07",
-    title: "TREATMENT & SUPPORT PLANS",
+    title: "Treatment & Support Plans",
     heading: "Your support plan should fit you.",
     intro: "Different people need different levels and types of support. Based on your concerns, goals, and professional assessment, we may recommend one of the following formats.",
     formats: [
@@ -895,7 +895,7 @@ export const servicesCopy = {
       title: "Not sure which service is right for you?",
       desc: "You don't need to figure everything out before reaching out. Speak with one of our professionals about your concerns to explore the right pathway.",
       actions: [
-        { label: "BOOK A CONSULTATION", action: "booking" },
+        { label: "Book a Consultation", action: "booking" },
       ],
     },
   },

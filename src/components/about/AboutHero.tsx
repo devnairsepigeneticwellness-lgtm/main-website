@@ -126,7 +126,7 @@ export default function AboutHero({ onOpenBooking }: AboutHeroProps) {
                 <span>&bull;</span>
                 <div className="flex items-center gap-1.5">
                   <HeartHandshake className="w-4 h-4 text-[#9E783E]" />
-                  <span>Person-Centred Whole Care</span>
+                  <span>Person-Centred Holistic Approach</span>
                 </div>
               </div>
             </div>

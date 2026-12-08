@@ -33,7 +33,7 @@ export default function AnnouncementBar({
             className="inline-flex items-center gap-1.5 hover:text-[#B58B50] transition-colors"
           >
             <Mail className="w-3 h-3 text-[#B58B50]" />
-            <span className="hidden md:inline">{CONTACT_INFO.email}</span>
+            <span className="hidden md:inline normal-case tracking-normal">{CONTACT_INFO.email}</span>
             <span className="md:hidden">Email</span>
           </a>
           <span className="text-[#173D34]">|</span>
