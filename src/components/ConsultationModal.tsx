@@ -1,7 +1,37 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, CheckCircle2, Send, Calendar, Clock, ShieldCheck } from "lucide-react";
+import { X, CheckCircle2, Send, Calendar, Clock, ShieldCheck, AlertCircle } from "lucide-react";
+import { submitConsultationBooking } from "@/lib/bookings/actions";
+
+function mapModalFormatToBookingMode(
+  format: string
+): "Online Video Consultation" | "In-Person (Indore Clinic)" | "Phone Call" {
+  if (format === "In-Person (Indore)") return "In-Person (Indore Clinic)";
+  if (format === "Phone Call") return "Phone Call";
+  return "Online Video Consultation";
+}
+
+function to24HourTime(time12: string): string {
+  const match = time12.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return "10:00:00";
+  let hours = Number(match[1]);
+  const minutes = match[2];
+  const period = match[3].toUpperCase();
+  if (period === "PM" && hours !== 12) hours += 12;
+  if (period === "AM" && hours === 12) hours = 0;
+  return `${String(hours).padStart(2, "0")}:${minutes}:00`;
+}
+
+function parseSlotRangeToIso(dateStr: string, slotRange: string): { startAt: string; endAt: string } {
+  const [startPart, endPart] = slotRange.split("-").map((s) => s.trim());
+  const startTime = to24HourTime(startPart || "10:00 AM");
+  const endTime = to24HourTime(endPart || "10:50 AM");
+  return {
+    startAt: `${dateStr}T${startTime}+05:30`,
+    endAt: `${dateStr}T${endTime}+05:30`,
+  };
+}
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -52,6 +82,8 @@ export default function ConsultationModal({
   const [maxDate, setMaxDate] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [bookingRef, setBookingRef] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const today = new Date();
@@ -91,13 +123,42 @@ export default function ConsultationModal({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 700);
+    setErrorMessage(null);
+
+    const { startAt, endAt } = parseSlotRangeToIso(date, slot);
+
+    const result = await submitConsultationBooking({
+      client_name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      service,
+      professional_id: null,
+      mode: mapModalFormatToBookingMode(format),
+      start_at: startAt,
+      end_at: endAt,
+      message: `Requested via Quick Booking Modal (${date}, ${slot})`,
+      privacy_consent: true,
+    });
+
+    setIsSubmitting(false);
+
+    if (!result.success) {
+      const firstFieldError = result.fieldErrors
+        ? Object.values(result.fieldErrors)[0]
+        : undefined;
+      setErrorMessage(
+        firstFieldError || result.error || "Could not submit your consultation request. Please try again."
+      );
+      return;
+    }
+
+    setBookingRef(result.booking_reference || null);
+    setIsSubmitted(true);
   };
 
   return (
@@ -128,6 +189,11 @@ export default function ConsultationModal({
             <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#173D34]">
               Consultation Scheduled
             </h3>
+            {bookingRef && (
+              <span className="inline-block px-3 py-1 rounded-full bg-[#1E3F35] text-[#DFBD83] text-xs font-semibold tracking-wider">
+                Reference: {bookingRef}
+              </span>
+            )}
             <p className="text-sm text-[#465A4F] max-w-md mx-auto font-light leading-relaxed">
               Thank you, <strong className="text-[#173D34]">{name}</strong>. Your appointment request for{" "}
               <strong className="text-[#1E3F35]">{service}</strong> on{" "}
@@ -138,6 +204,8 @@ export default function ConsultationModal({
               <button
                 onClick={() => {
                   setIsSubmitted(false);
+                  setBookingRef(null);
+                  setErrorMessage(null);
                   onClose();
                 }}
                 className="px-6 py-2.5 rounded-full bg-[#1E3F35] text-[#F7F5EF] font-semibold text-xs tracking-wide hover:bg-[#285246] transition-all cursor-pointer"
@@ -321,6 +389,16 @@ export default function ConsultationModal({
                   </select>
                 </div>
               </div>
+
+              {errorMessage && (
+                <div
+                  role="alert"
+                  className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
 
               <div className="pt-2">
                 <button

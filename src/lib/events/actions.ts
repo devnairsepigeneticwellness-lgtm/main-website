@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { eventSchema, EventInput, historicalEventSchema, HistoricalEventInput } from "../validation/events";
 import { isSupabaseConfigured } from "../supabase/client";
-import { createAdminClient } from "../supabase/admin";
+import { getAdminReadClient } from "../supabase/admin";
 import { destroyCloudinaryImage } from "../cloudinary/server";
 
 function formatEventDbError(error: { code?: string; message: string }): string {
@@ -24,7 +24,7 @@ export async function createEvent(input: EventInput) {
 
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { data: event, error } = await supabase
         .from("events")
         .insert({
@@ -56,6 +56,7 @@ export async function createEvent(input: EventInput) {
 
       revalidatePath("/events");
       revalidatePath(`/events/${data.slug}`);
+      revalidatePath("/admin");
       revalidatePath("/admin/events");
       return { success: true, event };
     } catch (err: unknown) {
@@ -93,7 +94,7 @@ export async function createHistoricalEvent(
 
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { data: event, error } = await supabase
         .from("events")
         .insert({
@@ -140,7 +141,9 @@ export async function createHistoricalEvent(
 
       revalidatePath("/events");
       revalidatePath(`/events/${slug}`);
+      revalidatePath("/admin");
       revalidatePath("/admin/events");
+      revalidatePath("/admin/gallery");
       return { success: true, event };
     } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : "Failed to save past event." };
@@ -157,7 +160,7 @@ export async function createHistoricalEvent(
 export async function updateEvent(id: string, updates: Partial<EventInput>) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { data, error } = await supabase
         .from("events")
         .update(updates)
@@ -171,6 +174,7 @@ export async function updateEvent(id: string, updates: Partial<EventInput>) {
 
       revalidatePath("/events");
       if (data?.slug) revalidatePath(`/events/${data.slug}`);
+      revalidatePath("/admin");
       revalidatePath("/admin/events");
       return { success: true, event: data };
     } catch (err: unknown) {
@@ -184,12 +188,14 @@ export async function updateEvent(id: string, updates: Partial<EventInput>) {
 export async function deleteEvent(id: string) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { error } = await supabase.from("events").delete().eq("id", id);
       if (error) return { success: false, error: error.message };
 
       revalidatePath("/events");
+      revalidatePath("/admin");
       revalidatePath("/admin/events");
+      revalidatePath("/admin/gallery");
       return { success: true };
     } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : "Failed to delete event." };
@@ -221,7 +227,7 @@ export async function addGalleryImages(
 ) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const rows = images.map((img, idx) => ({
         event_id: eventId,
         image_path: img.image_path,
@@ -236,6 +242,7 @@ export async function addGalleryImages(
       if (error) return { success: false, error: error.message };
 
       revalidatePath("/events");
+      revalidatePath("/admin");
       revalidatePath(`/admin/events/${eventId}/gallery`);
       revalidatePath("/admin/gallery");
       return { success: true, images: data };
@@ -250,7 +257,7 @@ export async function addGalleryImages(
 export async function deleteGalleryImage(id: string, eventId?: string) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
 
       // Look up image URL first for best-effort Cloudinary cleanup
       const { data: existing } = await supabase
@@ -272,6 +279,7 @@ export async function deleteGalleryImage(id: string, eventId?: string) {
       }
 
       revalidatePath("/events");
+      revalidatePath("/admin");
       if (eventId) revalidatePath(`/admin/events/${eventId}/gallery`);
       revalidatePath("/admin/gallery");
       return { success: true };
@@ -296,7 +304,7 @@ export async function updateGalleryImage(
 ) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
 
       // If setting this image as cover, remove cover from other images for the same event
       if (updates.is_cover && updates.event_id) {
@@ -317,6 +325,7 @@ export async function updateGalleryImage(
       if (error) return { success: false, error: error.message };
 
       revalidatePath("/events");
+      revalidatePath("/admin");
       if (eventIdForRevalidate) revalidatePath(`/admin/events/${eventIdForRevalidate}/gallery`);
       revalidatePath("/admin/gallery");
       return { success: true, image: data };

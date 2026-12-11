@@ -1,6 +1,6 @@
 import React from "react";
 import AdminAvailabilityClient from "@/components/admin/AdminAvailabilityClient";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getAdminReadClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { ConsultationAvailability, AvailabilityException } from "@/lib/supabase/types";
 import { SEED_PROFESSIONALS } from "@/lib/events/seedData";
@@ -18,7 +18,7 @@ export default async function AdminAvailabilityPage() {
 
   if (isSupabaseConfigured()) {
     try {
-      const supabase = await createServerSupabaseClient();
+      const supabase = await getAdminReadClient();
 
       const [{ data: profs }, { data: avData }, { data: exData }] = await Promise.all([
         supabase

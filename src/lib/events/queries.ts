@@ -1,4 +1,5 @@
 import { createPublicClient } from "../supabase/public";
+import { getAdminReadClient } from "../supabase/admin";
 import { isSupabaseConfigured } from "../supabase/client";
 import { Event, GalleryImage } from "../supabase/types";
 import { SEED_EVENTS, SEED_GALLERY } from "./seedData";
@@ -171,7 +172,7 @@ export async function getAllAdminEvents(): Promise<Event[]> {
   }
 
   try {
-    const supabase = createPublicClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("events")
       .select("*, gallery_images(id)")
@@ -197,7 +198,7 @@ export async function getAllAdminGalleryImages(): Promise<GalleryImage[]> {
   }
 
   try {
-    const supabase = createPublicClient();
+    const supabase = await getAdminReadClient();
     const { data, error } = await supabase
       .from("gallery_images")
       .select("*, events(title)")

@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getAdminReadClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { SEED_EVENTS } from "@/lib/events/seedData";
 import { Event } from "@/lib/supabase/types";
@@ -17,7 +17,7 @@ async function EditEventContent({ params }: PageProps) {
 
   if (isSupabaseConfigured()) {
     try {
-      const supabase = await createServerSupabaseClient();
+      const supabase = await getAdminReadClient();
       const { data } = await supabase.from("events").select("*").eq("id", id).maybeSingle();
       if (data) event = data as Event;
     } catch (err) {

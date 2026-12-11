@@ -2,13 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { isSupabaseConfigured } from "../supabase/client";
-import { createAdminClient } from "../supabase/admin";
+import { getAdminReadClient } from "../supabase/admin";
 import { BookingStatus } from "../supabase/types";
 
 export async function updateBookingStatus(bookingId: string, newStatus: BookingStatus) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { data, error } = await supabase
         .from("consultation_bookings")
         .update({ status: newStatus })
@@ -38,7 +38,7 @@ export async function addAvailabilityException(input: {
 }) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { data, error } = await supabase
         .from("availability_exceptions")
         .insert({
@@ -53,7 +53,9 @@ export async function addAvailabilityException(input: {
 
       if (error) return { success: false, error: error.message };
 
+      revalidatePath("/admin");
       revalidatePath("/admin/availability");
+      revalidatePath("/book-consultation");
       return { success: true, exception: data };
     } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : "Failed to add blocked date." };
@@ -66,11 +68,13 @@ export async function addAvailabilityException(input: {
 export async function deleteAvailabilityException(id: string) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
       const { error } = await supabase.from("availability_exceptions").delete().eq("id", id);
       if (error) return { success: false, error: error.message };
 
+      revalidatePath("/admin");
       revalidatePath("/admin/availability");
+      revalidatePath("/book-consultation");
       return { success: true };
     } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : "Failed to remove blocked date." };
@@ -92,7 +96,7 @@ export async function updateWeeklySchedule(
 ) {
   if (isSupabaseConfigured()) {
     try {
-      const supabase = createAdminClient();
+      const supabase = await getAdminReadClient();
 
       // Fetch existing rows first so saving works with or without a UNIQUE constraint on (professional_id, weekday)
       const { data: existingRows, error: fetchError } = await supabase
@@ -154,7 +158,9 @@ export async function updateWeeklySchedule(
         return { success: false, error: firstError };
       }
 
+      revalidatePath("/admin");
       revalidatePath("/admin/availability");
+      revalidatePath("/book-consultation");
       return { success: true };
     } catch (err: unknown) {
       return {

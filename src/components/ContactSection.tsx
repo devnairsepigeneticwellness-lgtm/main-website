@@ -2,8 +2,29 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Send, MessageSquare, CheckCircle2, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Send, MessageSquare, CheckCircle2, ArrowUpRight, ShieldCheck, AlertCircle } from "lucide-react";
 import { getWhatsAppUrl } from "@/components/SocialIcons";
+import { submitConsultationBooking } from "@/lib/bookings/actions";
+
+function mapHomeFormatToBookingMode(
+  format: string
+): "Online Video Consultation" | "In-Person (Indore Clinic)" | "Phone Call" {
+  if (format === "In-Person (Indore)") return "In-Person (Indore Clinic)";
+  if (format === "Initial Phone Call") return "Phone Call";
+  return "Online Video Consultation";
+}
+
+function getDefaultRequestWindow(): { startAt: string; endAt: string } {
+  const nextDay = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  if (nextDay.getDay() === 0) {
+    nextDay.setDate(nextDay.getDate() + 1);
+  }
+  const dateStr = nextDay.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  return {
+    startAt: `${dateStr}T10:00:00+05:30`,
+    endAt: `${dateStr}T10:50:00+05:30`,
+  };
+}
 
 export default function ContactSection() {
   const [formState, setFormState] = useState({
@@ -17,14 +38,44 @@ export default function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [bookingRef, setBookingRef] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-    }, 800);
+    setErrorMsg(null);
+
+    const { startAt, endAt } = getDefaultRequestWindow();
+    const trimmedMessage = formState.message.trim();
+
+    const result = await submitConsultationBooking({
+      client_name: formState.name.trim(),
+      email: formState.email.trim(),
+      phone: formState.phone.trim(),
+      service: formState.service,
+      professional_id: null,
+      mode: mapHomeFormatToBookingMode(formState.format),
+      start_at: startAt,
+      end_at: endAt,
+      message: trimmedMessage || "Submitted via Home Page Consultation Form",
+      privacy_consent: true,
+    });
+
+    setSubmitting(false);
+
+    if (!result.success) {
+      const firstFieldError = result.fieldErrors
+        ? Object.values(result.fieldErrors)[0]
+        : undefined;
+      setErrorMsg(firstFieldError || result.error || "Could not submit your request. Please try again.");
+      return;
+    }
+
+    setBookingRef(result.booking_reference || null);
+    setSubmitted(true);
   };
 
   return (
@@ -119,11 +170,19 @@ export default function ContactSection() {
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h4 className="font-serif text-2xl text-[#173D34]">Thank You, {formState.name}</h4>
+                {bookingRef && (
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#1E3F35] text-[#DFBD83] text-xs font-semibold tracking-wider">
+                    Reference: {bookingRef}
+                  </span>
+                )}
                 <p className="text-sm text-[#465A4F] max-w-md mx-auto font-light leading-relaxed">
                   Your consultation request for <strong className="text-[#1E3F35]">{formState.service}</strong> has been received with strict confidentiality. Our team will contact you shortly at <span className="underline font-medium text-[#173D34]">{formState.email}</span>.
                 </p>
                 <button
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setBookingRef(null);
+                  }}
                   className="mt-4 px-6 py-2.5 rounded-full bg-[#1E3F35] text-[#F7F5EF] text-xs font-semibold hover:bg-[#285246] transition-all"
                 >
                   Send Another Message
@@ -228,6 +287,16 @@ export default function ContactSection() {
                     className="w-full px-4 py-3 rounded-xl bg-[#E6EEE3] border border-[#C8D6C6] focus:border-[#1E3F35] focus:bg-[#EEF4EC] text-[#173D34] text-sm focus:outline-none placeholder:text-[#6B8274] resize-none transition-colors"
                   />
                 </div>
+
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-2"
+                  >
+                    <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
 
                 <div className="pt-2">
                   <button

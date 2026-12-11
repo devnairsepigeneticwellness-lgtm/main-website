@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import EventGalleryClient from "@/components/admin/EventGalleryClient";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getAdminReadClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { SEED_EVENTS, SEED_GALLERY } from "@/lib/events/seedData";
 import { Event, GalleryImage } from "@/lib/supabase/types";
@@ -18,7 +18,7 @@ async function EventGalleryContent({ params }: PageProps) {
 
   if (isSupabaseConfigured()) {
     try {
-      const supabase = await createServerSupabaseClient();
+      const supabase = await getAdminReadClient();
       const [{ data: eventData }, { data: galleryData }] = await Promise.all([
         supabase.from("events").select("*").eq("id", id).maybeSingle(),
         supabase

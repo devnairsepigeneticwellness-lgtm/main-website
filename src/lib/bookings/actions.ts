@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { consultationBookingSchema, ConsultationBookingInput } from "../validation/booking";
 import { isSupabaseConfigured } from "../supabase/client";
 import { createAdminClient } from "../supabase/admin";
@@ -95,6 +96,9 @@ export async function submitConsultationBooking(
           error: "Failed to save booking. Please contact our helpline directly.",
         };
       }
+
+      revalidatePath("/admin");
+      revalidatePath("/admin/bookings");
 
       return {
         success: true,

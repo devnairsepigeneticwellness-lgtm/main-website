@@ -1,7 +1,7 @@
 import React from "react";
 import { connection } from "next/server";
 import AdminBookingsClient from "@/components/admin/AdminBookingsClient";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { getAdminReadClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { ConsultationBooking } from "@/lib/supabase/types";
 import { SEED_PROFESSIONALS } from "@/lib/events/seedData";
@@ -20,7 +20,7 @@ export default async function AdminBookingsPage({ searchParams }: AdminBookingsP
 
   if (isConnected) {
     try {
-      const supabase = await createServerSupabaseClient();
+      const supabase = await getAdminReadClient();
 
       const [{ data: profs }, { data: bData, error }] = await Promise.all([
         supabase
