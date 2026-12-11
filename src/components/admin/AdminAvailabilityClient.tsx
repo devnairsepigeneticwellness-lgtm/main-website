@@ -6,7 +6,6 @@ import {
   Plus,
   Trash2,
   CheckCircle2,
-  Loader2,
   Ban,
   Copy,
 } from "lucide-react";
@@ -116,7 +115,6 @@ export default function AdminAvailabilityClient({
   const [deleteExceptionTarget, setDeleteExceptionTarget] =
     useState<AvailabilityException | null>(null);
 
-  const [isSaving, setIsSaving] = useState(false);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -171,21 +169,18 @@ export default function AdminAvailabilityClient({
       }
     }
 
-    setIsSaving(true);
-    const result = await updateWeeklySchedule(selectedProfId, scheduleState);
-    setIsSaving(false);
+    const prevSaved = savedAvailabilities;
+    const prevUnsaved = hasUnsavedSchedule;
+    const profId = selectedProfId;
+    const profName = currentProf?.name;
+    const snapshotSchedule = scheduleState;
 
-    if (!result.success) {
-      setErrorMessage(result.error || "Could not save working hours. Please try again.");
-      return;
-    }
-
-    // Update local cache so switching practitioners and back keeps latest saved hours
+    // Update local cache optimistically so Save responds instantly
     setSavedAvailabilities((prev) => {
-      const others = prev.filter((a) => a.professional_id !== selectedProfId);
-      const updatedRows: ConsultationAvailability[] = scheduleState.map((s) => ({
-        id: `avail-${selectedProfId}-${s.weekday}`,
-        professional_id: selectedProfId,
+      const others = prev.filter((a) => a.professional_id !== profId);
+      const updatedRows: ConsultationAvailability[] = snapshotSchedule.map((s) => ({
+        id: `avail-${profId}-${s.weekday}`,
+        professional_id: profId,
         weekday: s.weekday,
         start_time: s.start_time,
         end_time: s.end_time,
@@ -195,9 +190,17 @@ export default function AdminAvailabilityClient({
       }));
       return [...others, ...updatedRows];
     });
-
     setHasUnsavedSchedule(false);
-    setActionNotice(`Working hours saved for ${currentProf?.name}.`);
+    setActionNotice(`Working hours saved for ${profName}.`);
+
+    const result = await updateWeeklySchedule(profId, snapshotSchedule);
+
+    if (!result.success) {
+      setSavedAvailabilities(prevSaved);
+      setHasUnsavedSchedule(prevUnsaved);
+      setActionNotice(null);
+      setErrorMessage(result.error || "Could not save working hours. Please try again.");
+    }
   };
 
   const handleAddException = async (e: React.FormEvent) => {
@@ -213,56 +216,74 @@ export default function AdminAvailabilityClient({
       return;
     }
 
-    setIsSaving(true);
-
+    const dateToBlock = blockDate;
+    const reasonText = blockReason.trim() || "Unavailable";
     const startTimeVal = blockType === "partial" ? `${blockStartTime}:00` : null;
     const endTimeVal = blockType === "partial" ? `${blockEndTime}:00` : null;
+    const tempId = `optimistic-${Date.now()}`;
+    const profId = selectedProfId;
+    const profName = currentProf?.name;
+
+    const optimisticEx: AvailabilityException = {
+      id: tempId,
+      professional_id: profId,
+      date: dateToBlock,
+      reason: reasonText,
+      start_time: startTimeVal,
+      end_time: endTimeVal,
+      created_at: new Date().toISOString(),
+    };
+
+    setExceptions((prev) => [...prev, optimisticEx]);
+    setBlockDate("");
+    setActionNotice(`Blocked ${dateToBlock} for ${profName}.`);
 
     const result = await addAvailabilityException({
-      professional_id: selectedProfId,
-      date: blockDate,
-      reason: blockReason.trim() || "Unavailable",
+      professional_id: profId,
+      date: dateToBlock,
+      reason: reasonText,
       start_time: startTimeVal,
       end_time: endTimeVal,
     });
 
-    setIsSaving(false);
-
     if (!result.success) {
+      setExceptions((prev) => prev.filter((item) => item.id !== tempId));
+      setBlockDate(dateToBlock);
+      setActionNotice(null);
       setErrorMessage(result.error || "Could not block that date. Please try again.");
       return;
     }
 
     const created = (result as { exception?: AvailabilityException }).exception;
-    const newEx: AvailabilityException = created || {
-      id: "exc-" + Date.now(),
-      professional_id: selectedProfId,
-      date: blockDate,
-      reason: blockReason.trim() || "Unavailable",
-      start_time: startTimeVal,
-      end_time: endTimeVal,
-      created_at: new Date().toISOString(),
-    };
-    setExceptions((prev) => [...prev, newEx]);
-    setBlockDate("");
-    setActionNotice(`Blocked ${newEx.date} for ${currentProf?.name}.`);
+    if (created) {
+      setExceptions((prev) =>
+        prev.map((item) => (item.id === tempId ? created : item))
+      );
+    }
   };
 
   const handleConfirmDeleteException = async () => {
     if (!deleteExceptionTarget) return;
-    setIsSaving(true);
-    const result = await deleteAvailabilityException(deleteExceptionTarget.id);
-    setIsSaving(false);
+    const target = deleteExceptionTarget;
+    const prevIndex = exceptions.findIndex((item) => item.id === target.id);
+
+    setDeleteExceptionTarget(null);
+    setExceptions((prev) => prev.filter((item) => item.id !== target.id));
+    setActionNotice("Blocked date removed.");
+
+    const result = await deleteAvailabilityException(target.id);
 
     if (!result.success) {
+      setExceptions((prev) => {
+        if (prev.some((item) => item.id === target.id)) return prev;
+        const next = [...prev];
+        const insertAt = prevIndex >= 0 && prevIndex <= next.length ? prevIndex : next.length;
+        next.splice(insertAt, 0, target);
+        return next;
+      });
+      setActionNotice(null);
       setErrorMessage(result.error || "Could not remove blocked date. Please try again.");
-      setDeleteExceptionTarget(null);
-      return;
     }
-
-    setExceptions((prev) => prev.filter((item) => item.id !== deleteExceptionTarget.id));
-    setDeleteExceptionTarget(null);
-    setActionNotice("Blocked date removed.");
   };
 
   const currentProf = professionals.find((p) => p.id === selectedProfId);
@@ -333,14 +354,9 @@ export default function AdminAvailabilityClient({
             <button
               type="button"
               onClick={handleSaveSchedule}
-              disabled={isSaving}
-              className="px-5 py-2 rounded-full bg-[#173D34] hover:bg-[#102E27] text-[#DFBD83] hover:text-white text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2 rounded-full bg-[#173D34] hover:bg-[#102E27] text-[#DFBD83] hover:text-white text-xs font-semibold tracking-wide transition-all active:scale-[0.97] shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
-              {isSaving ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <CheckCircle2 className="w-3.5 h-3.5" />
-              )}
+              <CheckCircle2 className="w-3.5 h-3.5" />
               <span>{hasUnsavedSchedule ? "Save Working Hours*" : "Save Working Hours"}</span>
             </button>
           </div>
@@ -544,8 +560,7 @@ export default function AdminAvailabilityClient({
             <div className={blockType === "partial" ? "sm:col-span-2" : "sm:col-span-3"}>
               <button
                 type="submit"
-                disabled={isSaving}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#173D34] hover:bg-[#102E27] text-[#DFBD83] hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1 shadow-xs cursor-pointer disabled:opacity-50"
+                className="w-full py-2.5 px-3 rounded-xl bg-[#173D34] hover:bg-[#102E27] text-[#DFBD83] hover:text-white text-xs font-semibold transition-all active:scale-[0.97] flex items-center justify-center gap-1 shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Block</span>
@@ -590,12 +605,15 @@ export default function AdminAvailabilityClient({
 
                 <button
                   type="button"
+                  disabled={ex.id.startsWith("optimistic-")}
                   onClick={() => setDeleteExceptionTarget(ex)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                  title="Remove blocked date"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  title={ex.id.startsWith("optimistic-") ? "Saving..." : "Remove blocked date"}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Remove</span>
+                  <span className="hidden sm:inline">
+                    {ex.id.startsWith("optimistic-") ? "Saving..." : "Remove"}
+                  </span>
                 </button>
               </div>
             ))
@@ -617,7 +635,7 @@ export default function AdminAvailabilityClient({
         }
         confirmLabel="Yes, Reopen Date"
         tone="warning"
-        isBusy={isSaving}
+        isBusy={false}
         onConfirm={handleConfirmDeleteException}
         onCancel={() => setDeleteExceptionTarget(null)}
       />

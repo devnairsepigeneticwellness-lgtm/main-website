@@ -43,57 +43,49 @@ export async function getDashboardStats(): Promise<DashboardStats> {
     const supabase = await createServerSupabaseClient();
     const nowIso = new Date().toISOString();
 
-    // 1. Total events
-    const { count: totalEvents } = await supabase
-      .from("events")
-      .select("*", { count: "exact", head: true });
-
-    // 2. Upcoming (published, not archived, not cancelled, end_at >= now)
-    const { count: upcomingEvents } = await supabase
-      .from("events")
-      .select("*", { count: "exact", head: true })
-      .eq("is_published", true)
-      .eq("is_archived", false)
-      .eq("is_cancelled", false)
-      .gte("end_at", nowIso);
-
-    // 3. Completed (published, not archived, not cancelled, end_at < now)
-    const { count: completedEvents } = await supabase
-      .from("events")
-      .select("*", { count: "exact", head: true })
-      .eq("is_published", true)
-      .eq("is_archived", false)
-      .eq("is_cancelled", false)
-      .lt("end_at", nowIso);
-
-    // 4. Archived
-    const { count: archivedEvents } = await supabase
-      .from("events")
-      .select("*", { count: "exact", head: true })
-      .eq("is_archived", true);
-
-    // 5. Drafts
-    const { count: draftEvents } = await supabase
-      .from("events")
-      .select("*", { count: "exact", head: true })
-      .eq("is_published", false);
-
-    // 6. Gallery photos
-    const { count: galleryPhotos } = await supabase
-      .from("gallery_images")
-      .select("*", { count: "exact", head: true });
-
-    // 7. Pending Bookings
-    const { count: pendingBookings } = await supabase
-      .from("consultation_bookings")
-      .select("*", { count: "exact", head: true })
-      .eq("status", "Pending");
-
-    // 8. Confirmed Bookings
-    const { count: confirmedBookings } = await supabase
-      .from("consultation_bookings")
-      .select("*", { count: "exact", head: true })
-      .eq("status", "Confirmed");
+    const [
+      { count: totalEvents },
+      { count: upcomingEvents },
+      { count: completedEvents },
+      { count: archivedEvents },
+      { count: draftEvents },
+      { count: galleryPhotos },
+      { count: pendingBookings },
+      { count: confirmedBookings },
+    ] = await Promise.all([
+      supabase.from("events").select("*", { count: "exact", head: true }),
+      supabase
+        .from("events")
+        .select("*", { count: "exact", head: true })
+        .eq("is_published", true)
+        .eq("is_archived", false)
+        .eq("is_cancelled", false)
+        .gte("end_at", nowIso),
+      supabase
+        .from("events")
+        .select("*", { count: "exact", head: true })
+        .eq("is_published", true)
+        .eq("is_archived", false)
+        .eq("is_cancelled", false)
+        .lt("end_at", nowIso),
+      supabase
+        .from("events")
+        .select("*", { count: "exact", head: true })
+        .eq("is_archived", true),
+      supabase
+        .from("events")
+        .select("*", { count: "exact", head: true })
+        .eq("is_published", false),
+      supabase.from("gallery_images").select("*", { count: "exact", head: true }),
+      supabase
+        .from("consultation_bookings")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "Pending"),
+      supabase
+        .from("consultation_bookings")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "Confirmed"),
+    ]);
 
     return {
       totalEvents: totalEvents ?? 0,

@@ -8,7 +8,6 @@ import {
   XCircle,
   Check,
   Eye,
-  Loader2,
   MessageCircle,
   RotateCcw,
   CheckCircle2,
@@ -46,7 +45,7 @@ export default function AdminBookingsClient({
   const [activeStatus, setActiveStatus] = useState<string>(normalizedInitial);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedProf, setSelectedProf] = useState<string>("All");
-  const [isProcessing, setIsProcessing] = useState<string | null>(null);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(() => new Set());
   const [selectedBookingDetails, setSelectedBookingDetails] =
     useState<ConsultationBooking | null>(null);
   const [cancelConfirmBooking, setCancelConfirmBooking] =
@@ -101,17 +100,15 @@ export default function AdminBookingsClient({
   }, []);
 
   const handleStatusChange = async (bookingId: string, newStatus: BookingStatus) => {
-    setIsProcessing(bookingId);
+    const previousBooking = bookings.find((b) => b.id === bookingId);
+    if (!previousBooking || pendingIds.has(bookingId)) return false;
+
+    const previousStatus = previousBooking.status;
+
     setErrorNotice(null);
+    setPendingIds((prev) => new Set(prev).add(bookingId));
 
-    const result = await updateBookingStatus(bookingId, newStatus);
-    setIsProcessing(null);
-
-    if (!result.success) {
-      setErrorNotice(result.error || "Could not update booking status. Please try again.");
-      return false;
-    }
-
+    // Apply immediate optimistic UI update so button click responds with zero delay
     setBookings((prev) =>
       prev.map((b) => (b.id === bookingId ? { ...b, status: newStatus } : b))
     );
@@ -119,15 +116,36 @@ export default function AdminBookingsClient({
       prev && prev.id === bookingId ? { ...prev, status: newStatus } : prev
     );
     setActionNotice(`Appointment updated to "${newStatus}".`);
+
+    const result = await updateBookingStatus(bookingId, newStatus);
+
+    setPendingIds((prev) => {
+      const next = new Set(prev);
+      next.delete(bookingId);
+      return next;
+    });
+
+    if (!result.success) {
+      // Roll back optimistic status on failure
+      setBookings((prev) =>
+        prev.map((b) => (b.id === bookingId ? { ...b, status: previousStatus } : b))
+      );
+      setSelectedBookingDetails((prev) =>
+        prev && prev.id === bookingId ? { ...prev, status: previousStatus } : prev
+      );
+      setActionNotice(null);
+      setErrorNotice(result.error || "Could not update booking status. Please try again.");
+      return false;
+    }
+
     return true;
   };
 
-  const handleConfirmCancelBooking = async () => {
+  const handleConfirmCancelBooking = () => {
     if (!cancelConfirmBooking) return;
-    const ok = await handleStatusChange(cancelConfirmBooking.id, "Cancelled");
-    if (ok) {
-      setCancelConfirmBooking(null);
-    }
+    const targetId = cancelConfirmBooking.id;
+    setCancelConfirmBooking(null);
+    void handleStatusChange(targetId, "Cancelled");
   };
 
   const filteredBookings = useMemo(() => {
@@ -293,7 +311,7 @@ export default function AdminBookingsClient({
       <div className="grid grid-cols-1 gap-4 md:hidden">
         {filteredBookings.length > 0 ? (
           filteredBookings.map((b) => {
-            const isBusy = isProcessing === b.id;
+            const isBusy = pendingIds.has(b.id);
             const waLink = buildWhatsAppLink(b);
 
             return (
@@ -407,7 +425,7 @@ export default function AdminBookingsClient({
             <tbody className="divide-y divide-[#E8EDE4] text-[#24352D]">
               {filteredBookings.length > 0 ? (
                 filteredBookings.map((b) => {
-                  const isBusy = isProcessing === b.id;
+                  const isBusy = pendingIds.has(b.id);
 
                   return (
                     <tr key={b.id} className="hover:bg-[#F7F5EF]/60 transition-colors">
@@ -498,13 +516,9 @@ export default function AdminBookingsClient({
                               type="button"
                               disabled={isBusy}
                               onClick={() => void handleStatusChange(b.id, "Confirmed")}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold transition-colors inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                              className="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold transition-all active:scale-[0.97] inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                             >
-                              {isBusy ? (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                              ) : (
-                                <Check className="w-3.5 h-3.5" />
-                              )}
+                              <Check className="w-3.5 h-3.5" />
                               <span>Confirm</span>
                             </button>
                           )}
@@ -697,11 +711,11 @@ export default function AdminBookingsClient({
                 {selectedBookingDetails.status === "Pending" && (
                   <button
                     type="button"
-                    disabled={isProcessing === selectedBookingDetails.id}
+                    disabled={pendingIds.has(selectedBookingDetails.id)}
                     onClick={() =>
                       void handleStatusChange(selectedBookingDetails.id, "Confirmed")
                     }
-                    className="px-4 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                    className="px-4 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.97] cursor-pointer"
                   >
                     Confirm Appointment
                   </button>
@@ -709,11 +723,11 @@ export default function AdminBookingsClient({
                 {selectedBookingDetails.status === "Confirmed" && (
                   <button
                     type="button"
-                    disabled={isProcessing === selectedBookingDetails.id}
+                    disabled={pendingIds.has(selectedBookingDetails.id)}
                     onClick={() =>
                       void handleStatusChange(selectedBookingDetails.id, "Completed")
                     }
-                    className="px-4 py-2.5 rounded-full bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                    className="px-4 py-2.5 rounded-full bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.97] cursor-pointer"
                   >
                     Mark as Completed
                   </button>
@@ -721,11 +735,11 @@ export default function AdminBookingsClient({
                 {selectedBookingDetails.status === "Cancelled" && (
                   <button
                     type="button"
-                    disabled={isProcessing === selectedBookingDetails.id}
+                    disabled={pendingIds.has(selectedBookingDetails.id)}
                     onClick={() =>
                       void handleStatusChange(selectedBookingDetails.id, "Pending")
                     }
-                    className="px-4 py-2.5 rounded-full bg-[#173D34] hover:bg-[#102E27] text-white text-xs font-semibold shadow-xs cursor-pointer"
+                    className="px-4 py-2.5 rounded-full bg-[#173D34] hover:bg-[#102E27] text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.97] cursor-pointer"
                   >
                     Reopen Booking
                   </button>
@@ -734,13 +748,13 @@ export default function AdminBookingsClient({
                   selectedBookingDetails.status !== "Completed" && (
                     <button
                       type="button"
-                      disabled={isProcessing === selectedBookingDetails.id}
+                      disabled={pendingIds.has(selectedBookingDetails.id)}
                       onClick={() => {
                         const target = selectedBookingDetails;
                         setSelectedBookingDetails(null);
                         setCancelConfirmBooking(target);
                       }}
-                      className="px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                      className="px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.97] cursor-pointer"
                     >
                       Cancel Booking
                     </button>
@@ -765,7 +779,7 @@ export default function AdminBookingsClient({
         confirmLabel="Yes, Cancel Appointment"
         cancelLabel="Keep Appointment"
         tone="danger"
-        isBusy={Boolean(cancelConfirmBooking && isProcessing === cancelConfirmBooking.id)}
+        isBusy={false}
         onConfirm={handleConfirmCancelBooking}
         onCancel={() => setCancelConfirmBooking(null)}
       />

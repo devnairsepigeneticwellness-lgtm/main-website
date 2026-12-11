@@ -56,8 +56,8 @@ export default function OurStorySection() {
                   </p>
                 </div>
 
-                <div className="relative z-10 pt-4 border-t border-[#B58B50]/30 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DFBD83]">
-                  <span>Whole-Person Care</span>
+                <div className="relative z-10 pt-4 border-t border-[#B58B50]/30 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] sm:text-xs text-[#DFBD83]">
+                  <span>Person-Centred Holistic Approach</span>
                   <span className="font-serif italic">Indore &bull; Online Across India &amp; Globally</span>
                 </div>
               </div>
@@ -76,8 +76,8 @@ export default function OurStorySection() {
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#173D34] leading-[1.18] tracking-tight mb-6">
-              Person-Centred{" "}
-              <span className="italic text-[#7D6335]">Holistic Approach.</span>
+              An Integrative &amp;{" "}
+              <span className="italic text-[#7D6335]">Person-Centred Approach.</span>
             </h2>
 
             {/* Exact PDF Copy */}

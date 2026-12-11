@@ -19,20 +19,17 @@ async function EventGalleryContent({ params }: PageProps) {
   if (isSupabaseConfigured()) {
     try {
       const supabase = await createServerSupabaseClient();
-      const { data: eventData } = await supabase
-        .from("events")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-      if (eventData) {
-        event = eventData as Event;
-        const { data: galleryData } = await supabase
+      const [{ data: eventData }, { data: galleryData }] = await Promise.all([
+        supabase.from("events").select("*").eq("id", id).maybeSingle(),
+        supabase
           .from("gallery_images")
           .select("*")
           .eq("event_id", id)
-          .order("sort_order", { ascending: true });
+          .order("sort_order", { ascending: true }),
+      ]);
 
+      if (eventData) {
+        event = eventData as Event;
         if (galleryData) gallery = galleryData as GalleryImage[];
       }
     } catch (err) {

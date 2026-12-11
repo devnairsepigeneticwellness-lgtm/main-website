@@ -49,13 +49,11 @@ export default function EventGalleryClient({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editCaption, setEditCaption] = useState("");
   const [editCategory, setEditCategory] = useState("");
-  const [isSavingEdit, setIsSavingEdit] = useState(false);
 
   // Upload & action state
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<GalleryImage | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -173,14 +171,8 @@ export default function EventGalleryClient({
   };
 
   const handleSetCover = async (img: GalleryImage) => {
-    const res = await updateGalleryImage(img.id, {
-      is_cover: true,
-      event_id: event.id,
-    });
-    if (!res.success) {
-      setErrorMessage(res.error || "Could not update cover photo.");
-      return;
-    }
+    const prevCoverId = gallery.find((item) => item.is_cover)?.id;
+
     setGallery((prev) =>
       prev.map((item) => ({
         ...item,
@@ -188,24 +180,47 @@ export default function EventGalleryClient({
       }))
     );
     showNotice("Cover photo updated.");
-  };
 
-  const handleTogglePublished = async (img: GalleryImage) => {
-    const newPub = !img.is_published;
     const res = await updateGalleryImage(img.id, {
-      is_published: newPub,
+      is_cover: true,
       event_id: event.id,
     });
     if (!res.success) {
-      setErrorMessage(res.error || "Could not update photo visibility.");
-      return;
+      setGallery((prev) =>
+        prev.map((item) => ({
+          ...item,
+          is_cover: prevCoverId ? item.id === prevCoverId : false,
+        }))
+      );
+      setActionNotice(null);
+      setErrorMessage(res.error || "Could not update cover photo.");
     }
+  };
+
+  const handleTogglePublished = async (img: GalleryImage) => {
+    const prevPub = img.is_published;
+    const newPub = !prevPub;
+
     setGallery((prev) =>
       prev.map((item) =>
         item.id === img.id ? { ...item, is_published: newPub } : item
       )
     );
     showNotice(newPub ? "Photo is now visible on the public website." : "Photo hidden from the public website.");
+
+    const res = await updateGalleryImage(img.id, {
+      is_published: newPub,
+      event_id: event.id,
+    });
+    if (!res.success) {
+      setGallery((prev) =>
+        prev.map((item) =>
+          item.id === img.id ? { ...item, is_published: prevPub } : item
+        )
+      );
+      setActionNotice(null);
+      setErrorMessage(res.error || "Could not update photo visibility.");
+    }
   };
 
   const startEditingPhoto = (img: GalleryImage) => {
@@ -215,50 +230,64 @@ export default function EventGalleryClient({
   };
 
   const handleSavePhotoEdit = async (imgId: string) => {
-    setIsSavingEdit(true);
+    const prevImg = gallery.find((item) => item.id === imgId);
+    const nextCaption = editCaption.trim() || null;
+    const nextCategory = editCategory.trim() || "Workshop Highlights";
+
     setErrorMessage(null);
-    const res = await updateGalleryImage(imgId, {
-      caption: editCaption.trim() || null,
-      category: editCategory.trim() || "Workshop Highlights",
-      event_id: event.id,
-    });
-    setIsSavingEdit(false);
-
-    if (!res.success) {
-      setErrorMessage(res.error || "Could not save caption changes.");
-      return;
-    }
-
+    setEditingId(null);
     setGallery((prev) =>
       prev.map((item) =>
         item.id === imgId
-          ? {
-              ...item,
-              caption: editCaption.trim() || null,
-              category: editCategory.trim() || "Workshop Highlights",
-            }
+          ? { ...item, caption: nextCaption, category: nextCategory }
           : item
       )
     );
-    setEditingId(null);
     showNotice("Photo caption and label updated.");
+
+    const res = await updateGalleryImage(imgId, {
+      caption: nextCaption,
+      category: nextCategory,
+      event_id: event.id,
+    });
+
+    if (!res.success) {
+      if (prevImg) {
+        setGallery((prev) =>
+          prev.map((item) =>
+            item.id === imgId
+              ? { ...item, caption: prevImg.caption, category: prevImg.category }
+              : item
+          )
+        );
+      }
+      setActionNotice(null);
+      setErrorMessage(res.error || "Could not save caption changes.");
+    }
   };
 
   const handleConfirmDelete = async () => {
     if (!deleteTarget) return;
-    setIsDeleting(true);
-    const res = await deleteGalleryImage(deleteTarget.id, event.id);
-    setIsDeleting(false);
+    const target = deleteTarget;
+    const prevIndex = gallery.findIndex((item) => item.id === target.id);
+
+    setDeleteTarget(null);
+    setGallery((prev) => prev.filter((item) => item.id !== target.id));
+    showNotice("Photo removed from gallery.");
+
+    const res = await deleteGalleryImage(target.id, event.id);
 
     if (!res.success) {
+      setGallery((prev) => {
+        if (prev.some((item) => item.id === target.id)) return prev;
+        const next = [...prev];
+        const insertAt = prevIndex >= 0 && prevIndex <= next.length ? prevIndex : next.length;
+        next.splice(insertAt, 0, target);
+        return next;
+      });
+      setActionNotice(null);
       setErrorMessage(res.error || "Could not delete this photo.");
-      setDeleteTarget(null);
-      return;
     }
-
-    setGallery((prev) => prev.filter((item) => item.id !== deleteTarget.id));
-    setDeleteTarget(null);
-    showNotice("Photo removed from gallery.");
   };
 
   return (
@@ -489,12 +518,11 @@ export default function EventGalleryClient({
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             type="button"
-                            disabled={isSavingEdit}
                             onClick={() => handleSavePhotoEdit(img.id)}
-                            className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#173D34] text-white text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer"
+                            className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#173D34] text-white text-xs font-semibold inline-flex items-center justify-center gap-1 transition-transform active:scale-[0.97] cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
-                            <span>{isSavingEdit ? "Saving..." : "Save"}</span>
+                            <span>Save</span>
                           </button>
                           <button
                             type="button"
@@ -597,7 +625,7 @@ export default function EventGalleryClient({
         description="Are you sure you want to remove this photo from the gallery? This cannot be undone."
         confirmLabel="Yes, Remove Photo"
         tone="danger"
-        isBusy={isDeleting}
+        isBusy={false}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}
       />

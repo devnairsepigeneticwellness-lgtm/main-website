@@ -14,7 +14,6 @@ import {
   Ban,
   CheckCircle2,
   EyeOff,
-  Loader2,
   ExternalLink,
   X,
 } from "lucide-react";
@@ -64,7 +63,7 @@ export default function AdminEventsClient({
   const [events, setEvents] = useState<Event[]>(initialEvents);
   const [activeFilter, setActiveFilter] = useState<string>(normalizedInitial);
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [isProcessing, setIsProcessing] = useState<string | null>(null);
+  const [pendingIds, setPendingIds] = useState<Set<string>>(() => new Set());
   const [confirmAction, setConfirmAction] = useState<ConfirmActionState>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [errorNotice, setErrorNotice] = useState<string | null>(null);
@@ -123,17 +122,11 @@ export default function AdminEventsClient({
   };
 
   const handleTogglePublish = async (ev: Event) => {
-    setIsProcessing(ev.id);
-    setErrorNotice(null);
-    const newStatus = !ev.is_published;
-    const res = await togglePublishEvent(ev.id, newStatus);
-    setIsProcessing(null);
+    if (pendingIds.has(ev.id)) return;
+    const prevStatus = ev.is_published;
+    const newStatus = !prevStatus;
 
-    if (!res.success) {
-      setErrorNotice(res.error || "Could not update event visibility. Please try again.");
-      return;
-    }
-
+    setPendingIds((prev) => new Set(prev).add(ev.id));
     setEvents((prev) =>
       prev.map((e) => (e.id === ev.id ? { ...e, is_published: newStatus } : e))
     );
@@ -142,67 +135,106 @@ export default function AdminEventsClient({
         ? `"${ev.title}" is now visible on the public website.`
         : `"${ev.title}" moved to Drafts (hidden from the public website).`
     );
+
+    const res = await togglePublishEvent(ev.id, newStatus);
+    setPendingIds((prev) => {
+      const next = new Set(prev);
+      next.delete(ev.id);
+      return next;
+    });
+
+    if (!res.success) {
+      setEvents((prev) =>
+        prev.map((e) => (e.id === ev.id ? { ...e, is_published: prevStatus } : e))
+      );
+      setActionNotice(null);
+      setErrorNotice(res.error || "Could not update event visibility. Please try again.");
+    }
   };
 
   const handleConfirmedAction = async () => {
     if (!confirmAction) return;
     const { type, event } = confirmAction;
-    setIsProcessing(event.id);
+    if (pendingIds.has(event.id)) return;
+
+    setConfirmAction(null);
     setErrorNotice(null);
+    setPendingIds((prev) => new Set(prev).add(event.id));
+
+    const finishPending = () => {
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(event.id);
+        return next;
+      });
+    };
 
     if (type === "delete") {
-      const res = await deleteEvent(event.id);
-      setIsProcessing(null);
-      if (!res.success) {
-        setErrorNotice(res.error || "Could not delete the event. Please try again.");
-        setConfirmAction(null);
-        return;
-      }
+      const prevIndex = events.findIndex((e) => e.id === event.id);
       setEvents((prev) => prev.filter((e) => e.id !== event.id));
-      setConfirmAction(null);
       showSuccess(`"${event.title}" has been permanently deleted.`);
+
+      const res = await deleteEvent(event.id);
+      finishPending();
+      if (!res.success) {
+        setEvents((prev) => {
+          if (prev.some((e) => e.id === event.id)) return prev;
+          const next = [...prev];
+          const insertAt = prevIndex >= 0 && prevIndex <= next.length ? prevIndex : next.length;
+          next.splice(insertAt, 0, event);
+          return next;
+        });
+        setActionNotice(null);
+        setErrorNotice(res.error || "Could not delete the event. Please try again.");
+      }
       return;
     }
 
     if (type === "cancel") {
-      const nextCancelled = !event.is_cancelled;
-      const res = await toggleCancelEvent(event.id, nextCancelled);
-      setIsProcessing(null);
-      if (!res.success) {
-        setErrorNotice(res.error || "Could not update event status. Please try again.");
-        setConfirmAction(null);
-        return;
-      }
+      const prevCancelled = event.is_cancelled;
+      const nextCancelled = !prevCancelled;
       setEvents((prev) =>
         prev.map((e) => (e.id === event.id ? { ...e, is_cancelled: nextCancelled } : e))
       );
-      setConfirmAction(null);
       showSuccess(
         nextCancelled
           ? `"${event.title}" marked as Cancelled.`
           : `"${event.title}" has been restored.`
       );
+
+      const res = await toggleCancelEvent(event.id, nextCancelled);
+      finishPending();
+      if (!res.success) {
+        setEvents((prev) =>
+          prev.map((e) => (e.id === event.id ? { ...e, is_cancelled: prevCancelled } : e))
+        );
+        setActionNotice(null);
+        setErrorNotice(res.error || "Could not update event status. Please try again.");
+      }
       return;
     }
 
     if (type === "archive") {
-      const nextArchived = !event.is_archived;
-      const res = await toggleArchiveEvent(event.id, nextArchived);
-      setIsProcessing(null);
-      if (!res.success) {
-        setErrorNotice(res.error || "Could not archive the event. Please try again.");
-        setConfirmAction(null);
-        return;
-      }
+      const prevArchived = event.is_archived;
+      const nextArchived = !prevArchived;
       setEvents((prev) =>
         prev.map((e) => (e.id === event.id ? { ...e, is_archived: nextArchived } : e))
       );
-      setConfirmAction(null);
       showSuccess(
         nextArchived
           ? `"${event.title}" moved to Archive (hidden from public pages).`
           : `"${event.title}" restored from Archive.`
       );
+
+      const res = await toggleArchiveEvent(event.id, nextArchived);
+      finishPending();
+      if (!res.success) {
+        setEvents((prev) =>
+          prev.map((e) => (e.id === event.id ? { ...e, is_archived: prevArchived } : e))
+        );
+        setActionNotice(null);
+        setErrorNotice(res.error || "Could not archive the event. Please try again.");
+      }
     }
   };
 
@@ -351,7 +383,7 @@ export default function AdminEventsClient({
         {filteredEvents.length > 0 ? (
           filteredEvents.map((ev) => {
             const status = getEventStatus(ev);
-            const isBusy = isProcessing === ev.id;
+            const isBusy = pendingIds.has(ev.id);
             return (
               <div
                 key={ev.id}
@@ -472,7 +504,7 @@ export default function AdminEventsClient({
               {filteredEvents.length > 0 ? (
                 filteredEvents.map((ev) => {
                   const status = getEventStatus(ev);
-                  const isBusy = isProcessing === ev.id;
+                  const isBusy = pendingIds.has(ev.id);
 
                   return (
                     <tr key={ev.id} className="hover:bg-[#F7F5EF]/60 transition-colors">
@@ -571,15 +603,13 @@ export default function AdminEventsClient({
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleTogglePublish(ev)}
-                            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer disabled:opacity-50 ${
+                            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-medium transition-all active:scale-[0.97] cursor-pointer disabled:opacity-50 ${
                               ev.is_published
                                 ? "bg-amber-50 hover:bg-amber-100 text-amber-800"
                                 : "bg-emerald-50 hover:bg-emerald-100 text-emerald-800"
                             }`}
                           >
-                            {isBusy ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : ev.is_published ? (
+                            {ev.is_published ? (
                               <EyeOff className="w-3.5 h-3.5" />
                             ) : (
                               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -669,7 +699,7 @@ export default function AdminEventsClient({
         description={dialogProps?.description || ""}
         confirmLabel={dialogProps?.confirmLabel || "Confirm"}
         tone={dialogProps?.tone || "danger"}
-        isBusy={Boolean(confirmAction && isProcessing === confirmAction.event.id)}
+        isBusy={false}
         onConfirm={handleConfirmedAction}
         onCancel={() => setConfirmAction(null)}
       />

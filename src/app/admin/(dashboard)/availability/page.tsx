@@ -20,24 +20,23 @@ export default async function AdminAvailabilityPage() {
     try {
       const supabase = await createServerSupabaseClient();
 
-      const { data: profs } = await supabase
-        .from("professionals")
-        .select("id, name, designation")
-        .eq("is_active", true)
-        .order("created_at", { ascending: true });
+      const [{ data: profs }, { data: avData }, { data: exData }] = await Promise.all([
+        supabase
+          .from("professionals")
+          .select("id, name, designation")
+          .eq("is_active", true)
+          .order("created_at", { ascending: true }),
+        supabase.from("consultation_availability").select("*"),
+        supabase
+          .from("availability_exceptions")
+          .select("*")
+          .order("date", { ascending: true }),
+      ]);
+
       if (profs && profs.length > 0) {
         professionals = profs;
       }
-
-      const { data: avData } = await supabase
-        .from("consultation_availability")
-        .select("*");
       if (avData) availabilities = avData as ConsultationAvailability[];
-
-      const { data: exData } = await supabase
-        .from("availability_exceptions")
-        .select("*")
-        .order("date", { ascending: true });
       if (exData) exceptions = exData as AvailabilityException[];
     } catch (err) {
       console.error("Error loading availability from Supabase:", err);

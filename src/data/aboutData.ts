@@ -53,7 +53,7 @@ export const aboutCopy: AboutCopy = {
   },
 
   approach: {
-    heading: "Person-Centred Holistic Approach",
+    heading: "Our Integrative & Person-Centred Approach",
     p1: "With extensive experience across counselling, psychotherapy, rehabilitation, mental health, training, and educational settings,Nair’s Epigenetic Wellness works with individuals and groups to help them develop greater self-awareness, emotional regulation, resilience, healthier relationships, and practical skills for everyday life.",
     p2: "Our approach is integrative and person-centred. We recognise that every individual has a unique psychological, emotional, physical, social, family, spiritual and environmental context. Our aim is to understand the whole person rather than focus only on a single concern.",
   },

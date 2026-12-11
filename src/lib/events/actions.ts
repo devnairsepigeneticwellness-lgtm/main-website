@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { eventSchema, EventInput, historicalEventSchema, HistoricalEventInput } from "../validation/events";
 import { isSupabaseConfigured } from "../supabase/client";
 import { createAdminClient } from "../supabase/admin";
@@ -262,8 +263,11 @@ export async function deleteGalleryImage(id: string, eventId?: string) {
       if (error) return { success: false, error: error.message };
 
       if (existing?.image_path) {
-        await destroyCloudinaryImage(existing.image_path).catch((err) => {
-          console.warn("Cloudinary cleanup warning:", err);
+        const imagePath = existing.image_path;
+        after(async () => {
+          await destroyCloudinaryImage(imagePath).catch((err) => {
+            console.warn("Cloudinary cleanup warning:", err);
+          });
         });
       }
 

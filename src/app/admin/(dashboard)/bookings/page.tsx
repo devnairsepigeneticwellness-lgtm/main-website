@@ -22,18 +22,20 @@ export default async function AdminBookingsPage({ searchParams }: AdminBookingsP
     try {
       const supabase = await createServerSupabaseClient();
 
-      const { data: profs } = await supabase
-        .from("professionals")
-        .select("id, name")
-        .eq("is_active", true);
+      const [{ data: profs }, { data: bData, error }] = await Promise.all([
+        supabase
+          .from("professionals")
+          .select("id, name")
+          .eq("is_active", true),
+        supabase
+          .from("consultation_bookings")
+          .select("*, professionals(name)")
+          .order("start_at", { ascending: false }),
+      ]);
+
       if (profs && profs.length > 0) {
         professionalsList = profs;
       }
-
-      const { data: bData, error } = await supabase
-        .from("consultation_bookings")
-        .select("*, professionals(name)")
-        .order("start_at", { ascending: false });
 
       if (!error && bData) {
         type BookingRowWithProf = ConsultationBooking & {

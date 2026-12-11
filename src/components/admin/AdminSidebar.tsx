@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -13,10 +13,17 @@ import {
   Clock,
   LogOut,
   ExternalLink,
+  Loader2,
   Menu,
   X,
 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+
+function NavPendingSpinner() {
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return <Loader2 className="w-3.5 h-3.5 ml-auto animate-spin text-[#DFBD83] shrink-0" aria-hidden="true" />;
+}
 
 interface AdminSidebarProps {
   userEmail?: string;
@@ -26,8 +33,13 @@ export default function AdminSidebar({ userEmail: initialUserEmail }: AdminSideb
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingNav, setPendingNav] = useState<{ href: string; from: string } | null>(null);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const [currentEmail, setCurrentEmail] = useState<string | undefined>(initialUserEmail);
   const isConnected = isSupabaseConfigured();
+
+  // Only keep optimistic highlight while still on the source route where the user clicked
+  const pendingHref = pendingNav && pendingNav.from === pathname ? pendingNav.href : null;
 
   useEffect(() => {
     if (!initialUserEmail && isConnected) {
@@ -51,6 +63,8 @@ export default function AdminSidebar({ userEmail: initialUserEmail }: AdminSideb
   }, [mobileOpen]);
 
   const handleSignOut = async () => {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
     try {
       const supabase = createClient();
       await supabase.auth.signOut();
@@ -165,15 +179,21 @@ export default function AdminSidebar({ userEmail: initialUserEmail }: AdminSideb
           <nav className="mt-6 space-y-1.5">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = activeHref === item.href;
+              const isActive = (pendingHref ?? activeHref) === item.href;
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                  prefetch
+                  onClick={() => {
+                    if (item.href !== pathname) {
+                      setPendingNav({ href: item.href, from: pathname });
+                    }
+                    setMobileOpen(false);
+                  }}
+                  aria-current={activeHref === item.href ? "page" : undefined}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all active:scale-[0.98] ${
                     isActive
                       ? "bg-[#173D34] text-[#DFBD83] font-semibold shadow-xs border-l-2 border-[#DFBD83]"
                       : "text-[#E8EDE4]/75 hover:bg-[#173D34]/50 hover:text-white"
@@ -181,6 +201,7 @@ export default function AdminSidebar({ userEmail: initialUserEmail }: AdminSideb
                 >
                   <Icon className="w-4 h-4 shrink-0 text-[#B58B50]" />
                   <span>{item.label}</span>
+                  <NavPendingSpinner />
                 </Link>
               );
             })}
@@ -219,11 +240,16 @@ export default function AdminSidebar({ userEmail: initialUserEmail }: AdminSideb
 
           <button
             type="button"
+            disabled={isSigningOut}
             onClick={handleSignOut}
-            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-950/35 hover:bg-red-900/45 text-red-200 text-xs font-medium transition-all cursor-pointer"
+            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-950/35 hover:bg-red-900/45 text-red-200 text-xs font-medium transition-all active:scale-[0.98] cursor-pointer disabled:opacity-60"
           >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            {isSigningOut ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <LogOut className="w-3.5 h-3.5" />
+            )}
+            <span>{isSigningOut ? "Signing out..." : "Sign Out"}</span>
           </button>
         </div>
       </aside>

@@ -104,34 +104,35 @@ export async function updateWeeklySchedule(
         return { success: false, error: fetchError.message };
       }
 
-      for (const item of schedule) {
-        const matchingIds = (existingRows || [])
-          .filter((r) => r.weekday === item.weekday)
-          .map((r) => r.id as string);
+      const results = await Promise.all(
+        schedule.map(async (item) => {
+          const matchingIds = (existingRows || [])
+            .filter((r) => r.weekday === item.weekday)
+            .map((r) => r.id as string);
 
-        if (matchingIds.length > 0) {
-          const { error: updateErr } = await supabase
-            .from("consultation_availability")
-            .update({
-              start_time: item.start_time,
-              end_time: item.end_time,
-              consultation_duration_minutes: item.consultation_duration_minutes,
-              is_active: item.is_active,
-            })
-            .eq("id", matchingIds[0]);
-
-          if (updateErr) {
-            return { success: false, error: updateErr.message };
-          }
-
-          // Clean up any duplicate rows created before the unique constraint was applied
-          if (matchingIds.length > 1) {
-            await supabase
+          if (matchingIds.length > 0) {
+            const { error: updateErr } = await supabase
               .from("consultation_availability")
-              .delete()
-              .in("id", matchingIds.slice(1));
+              .update({
+                start_time: item.start_time,
+                end_time: item.end_time,
+                consultation_duration_minutes: item.consultation_duration_minutes,
+                is_active: item.is_active,
+              })
+              .eq("id", matchingIds[0]);
+
+            if (updateErr) return updateErr.message;
+
+            // Clean up any duplicate rows created before the unique constraint was applied
+            if (matchingIds.length > 1) {
+              await supabase
+                .from("consultation_availability")
+                .delete()
+                .in("id", matchingIds.slice(1));
+            }
+            return null;
           }
-        } else {
+
           const { error: insertErr } = await supabase
             .from("consultation_availability")
             .insert({
@@ -144,10 +145,13 @@ export async function updateWeeklySchedule(
               is_active: item.is_active,
             });
 
-          if (insertErr) {
-            return { success: false, error: insertErr.message };
-          }
-        }
+          return insertErr ? insertErr.message : null;
+        })
+      );
+
+      const firstError = results.find((err) => err !== null);
+      if (firstError) {
+        return { success: false, error: firstError };
       }
 
       revalidatePath("/admin/availability");
