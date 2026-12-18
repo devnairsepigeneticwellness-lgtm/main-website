@@ -23,12 +23,17 @@ import CloudinaryImageField from "@/components/admin/CloudinaryImageField";
 import AdminNotice from "@/components/admin/AdminNotice";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import AdminStickyHeader from "@/components/admin/AdminStickyHeader";
+import WorkshopCategoryField from "@/components/admin/WorkshopCategoryField";
 
 interface EditEventClientProps {
   initialEvent: Event;
+  initialCategories?: string[];
 }
 
-export default function EditEventClient({ initialEvent }: EditEventClientProps) {
+export default function EditEventClient({
+  initialEvent,
+  initialCategories,
+}: EditEventClientProps) {
   const router = useRouter();
   const baseId = useId();
 
@@ -42,6 +47,16 @@ export default function EditEventClient({ initialEvent }: EditEventClientProps) 
   const [shortDesc, setShortDesc] = useState(initialEvent.short_description || "");
   const [description, setDescription] = useState(initialEvent.description || "");
   const [category, setCategory] = useState(initialEvent.category);
+  const [categories, setCategories] = useState<string[]>(() =>
+    Array.from(
+      new Set([
+        ...(initialCategories && initialCategories.length > 0
+          ? initialCategories
+          : EVENT_CATEGORIES),
+        initialEvent.category,
+      ])
+    )
+  );
 
   const [date, setDate] = useState(initialDate);
   const [startTime, setStartTime] = useState(initialStartTime);
@@ -72,9 +87,6 @@ export default function EditEventClient({ initialEvent }: EditEventClientProps) 
     if (!isDirty) setIsDirty(true);
     if (successMessage) setSuccessMessage(null);
   };
-
-  // Preserve custom category if the event has one not in the canonical dropdown
-  const categoryOptions = Array.from(new Set([...EVENT_CATEGORIES, initialEvent.category]));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -255,27 +267,26 @@ export default function EditEventClient({ initialEvent }: EditEventClientProps) 
             )}
 
             <div className="sm:col-span-2">
-              <label
-                htmlFor={`${baseId}-category`}
-                className="block text-xs font-semibold text-[#173D34] uppercase tracking-wider mb-1.5"
-              >
-                Workshop Category <span className="text-red-600">*</span>
-              </label>
-              <select
+              <WorkshopCategoryField
                 id={`${baseId}-category`}
+                label="Workshop Category"
                 value={category}
-                onChange={(e) => {
+                categories={categories}
+                onChange={(nextCat) => {
                   markDirty();
-                  setCategory(e.target.value);
+                  setCategory(nextCat);
                 }}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F7F5EF] border border-[#B58B50]/30 text-sm text-[#24352D] focus:border-[#B58B50] focus:bg-white focus:outline-none"
-              >
-                {categoryOptions.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
+                onCategoriesChange={setCategories}
+                onNotify={(type, msg) => {
+                  if (type === "success") {
+                    setErrorMessage(null);
+                    setSuccessMessage(msg);
+                  } else {
+                    setSuccessMessage(null);
+                    setErrorMessage(msg);
+                  }
+                }}
+              />
             </div>
           </div>
 

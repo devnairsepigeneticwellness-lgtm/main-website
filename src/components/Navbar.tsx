@@ -525,7 +525,7 @@ export default function Navbar({ onOpenBooking, currentPage }: NavbarProps) {
                     rel="noopener noreferrer"
                     aria-label={social.name}
                     title={social.name}
-                    className="w-7 h-7 xl:w-8 xl:h-8 rounded-full flex items-center justify-center text-[#1E3F35] hover:bg-[#1E3F35] hover:text-[#DFBD83] transition-colors border border-transparent hover:border-[#1E3F35]"
+                    className="w-6 h-6 xl:w-7 xl:h-7 rounded-full flex items-center justify-center text-[#1E3F35] hover:bg-[#1E3F35] hover:text-[#DFBD83] transition-colors border border-transparent hover:border-[#1E3F35]"
                   >
                     <Icon className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
                   </a>

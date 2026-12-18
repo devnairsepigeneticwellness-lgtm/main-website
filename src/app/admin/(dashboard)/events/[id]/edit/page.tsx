@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getAdminReadClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { SEED_EVENTS } from "@/lib/events/seedData";
+import { getWorkshopCategories } from "@/lib/events/categories";
 import { Event } from "@/lib/supabase/types";
 import EditEventClient from "@/components/admin/EditEventClient";
 import { Loader2 } from "lucide-react";
@@ -12,7 +13,7 @@ interface PageProps {
 }
 
 async function EditEventContent({ params }: PageProps) {
-  const { id } = await params;
+  const [{ id }, categories] = await Promise.all([params, getWorkshopCategories()]);
   let event: Event | null = null;
 
   if (isSupabaseConfigured()) {
@@ -33,7 +34,7 @@ async function EditEventContent({ params }: PageProps) {
     notFound();
   }
 
-  return <EditEventClient initialEvent={event!} />;
+  return <EditEventClient initialEvent={event!} initialCategories={categories} />;
 }
 
 export default function EditEventPage(props: PageProps) {

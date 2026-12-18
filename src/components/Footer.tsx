@@ -5,8 +5,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, ArrowUpRight, ShieldCheck, Heart, MessageCircle } from "lucide-react";
 import {
   CONTACT_INFO,
-  LinkedInIcon,
-  SOCIAL_LINKS,
+  FOLLOW_SOCIAL_LINKS,
   getWhatsAppUrl,
 } from "@/components/SocialIcons";
 
@@ -139,16 +138,22 @@ export default function Footer({ onOpenBooking }: { onOpenBooking?: () => void }
                 Follow &amp; Connect
               </span>
               <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={SOCIAL_LINKS.linkedin.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#274B3E] hover:bg-[#345F50] text-[#E8EDE4] hover:text-[#DFBD83] text-xs font-medium border border-[#C8D6C6]/20 transition-all group"
-                  aria-label="LinkedIn Profile"
-                >
-                  <LinkedInIcon className="w-3.5 h-3.5 text-[#DFBD83] group-hover:scale-110 transition-transform" />
-                  <span>LinkedIn</span>
-                </a>
+                {FOLLOW_SOCIAL_LINKS.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#274B3E] hover:bg-[#345F50] text-[#E8EDE4] hover:text-[#DFBD83] text-xs font-medium border border-[#C8D6C6]/20 transition-all group"
+                      aria-label={`${social.name} Profile`}
+                    >
+                      <Icon className="w-3.5 h-3.5 text-[#DFBD83] group-hover:scale-110 transition-transform" />
+                      <span>{social.name}</span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   EyeOff,
   ExternalLink,
+  Tag,
   X,
 } from "lucide-react";
 import { Event } from "@/lib/supabase/types";
@@ -27,9 +28,12 @@ import {
 import AdminNotice from "@/components/admin/AdminNotice";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import AdminStickyHeader from "@/components/admin/AdminStickyHeader";
+import ManageCategoriesDialog from "@/components/admin/ManageCategoriesDialog";
+import { EVENT_CATEGORIES } from "@/lib/admin/helpers";
 
 interface AdminEventsClientProps {
   initialEvents: Event[];
+  initialCategories?: string[];
   initialFilter?: string;
   serverNowIso?: string;
 }
@@ -52,6 +56,7 @@ function computeStatus(ev: Event, now: Date): string {
 
 export default function AdminEventsClient({
   initialEvents,
+  initialCategories,
   initialFilter = "all",
   serverNowIso,
 }: AdminEventsClientProps) {
@@ -61,6 +66,12 @@ export default function AdminEventsClient({
 
   const searchInputId = useId();
   const [events, setEvents] = useState<Event[]>(initialEvents);
+  const [categories, setCategories] = useState<string[]>(() =>
+    initialCategories && initialCategories.length > 0
+      ? initialCategories
+      : [...EVENT_CATEGORIES]
+  );
+  const [showCategoriesModal, setShowCategoriesModal] = useState(false);
   const [activeFilter, setActiveFilter] = useState<string>(normalizedInitial);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [pendingIds, setPendingIds] = useState<Set<string>>(() => new Set());
@@ -247,6 +258,14 @@ export default function AdminEventsClient({
     { id: "archived", label: "Archived", count: events.filter((e) => getEventStatus(e) === "Archived").length },
   ];
 
+  const categoryUsageCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const ev of events) {
+      counts[ev.category] = (counts[ev.category] || 0) + 1;
+    }
+    return counts;
+  }, [events]);
+
   const getDialogProps = () => {
     if (!confirmAction) return null;
     const { type, event } = confirmAction;
@@ -310,6 +329,14 @@ export default function AdminEventsClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowCategoriesModal(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#B58B50]/40 hover:border-[#B58B50] bg-white text-[#173D34] text-xs font-semibold tracking-wide transition-all active:scale-[0.97] cursor-pointer"
+          >
+            <Tag className="w-3.5 h-3.5 text-[#9E783E]" />
+            <span>Categories ({categories.length})</span>
+          </button>
           <Link
             href="/admin/events/new"
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#173D34] hover:bg-[#102E27] text-[#DFBD83] hover:text-white text-xs font-semibold tracking-wide transition-all shadow-xs"
@@ -702,6 +729,34 @@ export default function AdminEventsClient({
         isBusy={false}
         onConfirm={handleConfirmedAction}
         onCancel={() => setConfirmAction(null)}
+      />
+
+      {/* Dynamic Workshop Categories Manager */}
+      <ManageCategoriesDialog
+        open={showCategoriesModal}
+        categories={categories}
+        categoryUsageCounts={categoryUsageCounts}
+        onCategoriesChange={setCategories}
+        onCategoryRenamed={(oldName, newName) =>
+          setEvents((prev) =>
+            prev.map((ev) => (ev.category === oldName ? { ...ev, category: newName } : ev))
+          )
+        }
+        onCategoryDeleted={(deletedName, reassignedTo) =>
+          setEvents((prev) =>
+            prev.map((ev) =>
+              ev.category === deletedName ? { ...ev, category: reassignedTo } : ev
+            )
+          )
+        }
+        onNotify={(type, msg) => {
+          if (type === "success") showSuccess(msg);
+          else {
+            setActionNotice(null);
+            setErrorNotice(msg);
+          }
+        }}
+        onClose={() => setShowCategoriesModal(false)}
       />
     </div>
   );
