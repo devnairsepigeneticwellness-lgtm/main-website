@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "About Us | Nair's Epigenetic Wellness",
     description:
       "Wellbeing begins with understanding. Learn about Nair's Epigenetic Wellness and our person-centred psychological approach.",
-    url: "https://www.nairsepigeneticwellness.com/about",
+    url: "https://www.nairsepigeneticwellness.org/about",
     siteName: "Nair's Epigenetic Wellness",
     locale: "en_US",
     type: "website",

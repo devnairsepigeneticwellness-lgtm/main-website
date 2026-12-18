@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "Programmes | Nair's Epigenetic Wellness",
     description:
       "Practical psychological learning, clinical internships, professional supervision, and corporate workshops designed for lasting impact.",
-    url: "https://www.nairsepigeneticwellness.com/programmes",
+    url: "https://www.nairsepigeneticwellness.org/programmes",
     siteName: "Nair's Epigenetic Wellness",
     locale: "en_US",
     type: "website",

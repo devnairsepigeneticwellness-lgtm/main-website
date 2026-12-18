@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "Services | Nair's Epigenetic Wellness",
     description:
       "Thoughtful care for mind, life & wellbeing. Person-centred psychological and therapeutic services at Nair's Epigenetic Wellness.",
-    url: "https://www.nairsepigeneticwellness.com/services",
+    url: "https://www.nairsepigeneticwellness.org/services",
     siteName: "Nair's Epigenetic Wellness",
     locale: "en_US",
     type: "website",

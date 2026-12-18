@@ -118,7 +118,7 @@ export async function POST(request: Request) {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "Nair's Epigenetic Wellness <no-reply@nairsepigeneticwellness.com>",
+            from: "Nair's Epigenetic Wellness <no-reply@nairsepigeneticwellness.org>",
             to: [recipientEmail],
             reply_to: sanitizedData.email,
             subject: `[New Enquiry - ${sanitizedData.referenceId}] ${sanitizedData.enquiryType} from ${sanitizedData.name}`,

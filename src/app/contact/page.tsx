@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "Contact Us | Nair's Epigenetic Wellness",
     description:
       "Contact Nair's Epigenetic Wellness for counselling, psychotherapy, wellness services, internships, mentorship and professional workshops.",
-    url: "https://www.nairsepigeneticwellness.com/contact",
+    url: "https://www.nairsepigeneticwellness.org/contact",
     siteName: "Nair's Epigenetic Wellness",
     locale: "en_US",
     type: "website",

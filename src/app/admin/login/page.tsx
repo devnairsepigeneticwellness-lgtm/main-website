@@ -202,7 +202,7 @@ function LoginForm() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@nairsepigeneticwellness.com"
+                  placeholder="you@nairsepigeneticwellness.org"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#173D34] border border-[#B58B50]/30 text-sm text-white placeholder-white/35 focus:border-[#DFBD83] focus:outline-none"
                 />
               </div>

@@ -6,7 +6,7 @@
  *   node scripts/create-admin-user.mjs [email] [password]
  *
  * Example:
- *   node scripts/create-admin-user.mjs admin@nairsepigeneticwellness.com MySecurePassword123!
+ *   node scripts/create-admin-user.mjs admin@nairsepigeneticwellness.org MySecurePassword123!
  */
 
 import { createClient } from "@supabase/supabase-js";

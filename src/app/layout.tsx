@@ -18,6 +18,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.nairsepigeneticwellness.org"),
   title: "Nair's Epigenetic Wellness (N.E.W.) | Understand Yourself. Transform Your Wellbeing.",
   description:
     "A premier wellness organisation offering counselling, psychotherapy, hypnotherapy, online rehabilitation, and professional training founded by Ajit Kumar Nair.",
@@ -33,10 +34,11 @@ export const metadata: Metadata = {
     "Wellbeing Programmes",
     "Indore Mental Health"
   ],
-  authors: [{ name: "Ajit Kumar Nair", url: "https://www.nairsepigeneticwellness.com" }],
+  authors: [{ name: "Ajit Kumar Nair", url: "https://www.nairsepigeneticwellness.org" }],
   openGraph: {
     title: "Nair's Epigenetic Wellness (N.E.W.)",
     description: "Understand Yourself. Transform Your Wellbeing. Person-centred integrative mental health and psychological training.",
+    url: "https://www.nairsepigeneticwellness.org",
     siteName: "Nair's Epigenetic Wellness",
     locale: "en_US",
     type: "website",
